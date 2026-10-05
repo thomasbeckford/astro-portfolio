@@ -1,83 +1,160 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@theme {
+  --color-night: #08080a;
+  --color-fg: #f5f3ee;
+  --color-muted: #a19d95;
+  --color-line: rgb(255 255 255 / 0.09);
+  --color-accent: #3b82f6;
+  --color-sky: #7dd3fc;
+  --color-whatsapp: #128c4a;
+  --font-sans: 'Geist Variable', system-ui, sans-serif;
+}
 
 @layer base {
-  :root {
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
-
-  .dark {
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
+  body {
+    @apply bg-night font-sans text-fg antialiased;
   }
-}
-
-html,
-body {
-  @apply antialiased;
-  margin: 0;
-  width: 100%;
-  height: 100%;
-  background-color: #242933;
-  color: white;
-  font-family: 'Sunflower', sans-serif;
-
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
   ::selection {
-    background: #000000;
-    color: hsl(186, 77%, 38%);
-    font-weight: bold;
-    text-shadow: 0px 0px 10px #00b8d9;
+    @apply bg-accent text-white;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
-@view-transitions {
-  navigation: auto;
+/* Light band: same components, warm paper palette. Everything above reads these tokens, so a section flips with one class. */
+@utility light {
+  --color-fg: #16140f;
+  --color-muted: #5e5a52;
+  --color-line: rgb(22 20 15 / 0.1);
+  --color-accent: #2563eb;
+  @apply bg-[#f6f3ed] text-fg;
 }
 
-h1 {
-  color: slategray;
+@utility night-band {
+  --color-fg: #f5f3ee;
+  --color-muted: #a19d95;
+  --color-line: rgb(255 255 255 / 0.09);
+  --color-accent: #3b82f6;
+  @apply bg-night text-fg;
 }
 
-p {
-  color: #a6a6a6;
+/* Display type: tight, heavy grotesk. No gradients, no stretch. */
+@utility display {
+  @apply font-semibold tracking-[-0.045em];
 }
 
-button {
-  background-color: #00b8d9;
+/* Buttons: flat fill, no sheen or glow. Hover darkens, press nudges. */
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 text-[0.95rem] font-medium transition-colors duration-150 active:scale-[0.98];
+}
+@utility btn-primary {
+  @apply btn bg-accent text-white hover:bg-[#2563eb];
+}
+@utility btn-whatsapp {
+  @apply btn bg-whatsapp text-white hover:bg-[#0f7a40];
+}
+@utility btn-ghost {
+  @apply btn text-fg ring-1 ring-fg/15 ring-inset hover:bg-fg/[0.06];
+}
+@utility eyebrow {
+  @apply text-sm font-medium text-accent;
+}
+@utility h2 {
+  @apply display text-[2.1rem] leading-[1.05] text-balance sm:text-5xl;
+}
+@utility field {
+  @apply w-full rounded-lg bg-fg/[0.04] px-3.5 py-2.5 text-base text-fg ring-1 ring-fg/15 transition ring-inset placeholder:text-muted/70 focus:ring-2 focus:ring-accent focus:outline-none;
 }
 
-button:hover {
-  background-color: #0097b2;
+@utility card {
+  @apply rounded-2xl bg-fg/[0.03] ring-1 ring-fg/10 ring-inset;
+}
+/* Spotlight: a soft glow follows the pointer (--x/--y set by one small script). */
+@utility spot {
+  @apply relative isolate overflow-hidden;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s;
+    background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgb(59 130 246 / 0.16), transparent 60%);
+  }
+  &:hover::before {
+    opacity: 1;
+  }
+}
+/* Scroll-in reveal: native scroll-driven animation, no JS. Browsers without support just show the content. */
+@utility reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
 }
 
-.bg-blur {
-  backdrop-filter: blur(8px);
+@utility float {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: float 7s ease-in-out infinite;
+  }
+}
+@keyframes float {
+  50% {
+    translate: 0 -12px;
+  }
 }
 
-/* width */
-::-webkit-scrollbar {
-  width: 8px;
+@utility pulse-dot {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: pulse-dot 2s ease-out infinite;
+  }
+}
+@keyframes pulse-dot {
+  0% {
+    box-shadow: 0 0 0 0 rgb(52 211 153 / 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 10px rgb(52 211 153 / 0);
+  }
 }
 
-/* Track */
-::-webkit-scrollbar-track {
-  background: #080808;
+/* Floating contact dock slides in once you scroll past the hero's own buttons. Unsupported: always visible. */
+@utility dock-in {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      animation: dock-in linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 500px;
+    }
+  }
 }
-
-/* Handle */
-::-webkit-scrollbar-thumb {
-  background: #484848;
-}
-
-/* Handle on hover */
-::-webkit-scrollbar-thumb:hover {
-  background: #191919;
+@keyframes dock-in {
+  0%,
+  40% {
+    opacity: 0;
+    translate: 0 140%;
+  }
 }

@@ -1,0 +1,17 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import Logo from '@/components/Logo.astro'
+---
+
+<BaseLayout title="Page not found | Thomas Beckford" description="This page doesn't exist." demo>
+  <main class="mx-auto flex min-h-svh max-w-xl flex-col items-start justify-center px-4 sm:px-6">
+    <a href="/" aria-label="Thomas Beckford, home"><Logo class="size-12" /></a>
+    <p class="eyebrow mt-10">404</p>
+    <h1 class="h2 mt-3">This page has gone walkabout.</h1>
+    <p class="mt-5 text-lg text-pretty text-muted">The link might be old, or there might be a typo. Everything you need is on the home page.</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="/" class="btn-primary">Back to the home page</a>
+      <a href="/#quote" class="btn-ghost">Get a free quote</a>
+    </div>
+  </main>
+</BaseLayout>

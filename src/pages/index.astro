@@ -1,123 +1,612 @@
 ---
-import { Image } from 'astro:assets'
-import Linkedin from '../assets/linkedin.svg'
-import Thomas from '../assets/thombeck.png'
-import SkillsSlider from '../components/SkillsSlider.astro'
-import BaseLayout from '../layouts/BaseLayout.astro'
+import { Image, getImage } from 'astro:assets'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import Logo from '@/components/Logo.astro'
+import Icon from '@/components/Icon.astro'
+import Phone from '@/components/Phone.astro'
+import { quoteMessage, site, waLink } from '@/site'
+import thomas from '@/assets/thombeck.png'
+import josefina from '@/assets/work/josefina.png'
+import soymenu from '@/assets/work/soymenu.png'
+import soyreserva from '@/assets/work/soyreserva.png'
+import soygestion from '@/assets/work/soygestion.png'
+import demoRoofer from '@/assets/work/demo-roofer.png'
+import demoElectrician from '@/assets/work/demo-electrician.png'
+import demoLandscaper from '@/assets/work/demo-landscaper.png'
+import { demos } from '@/demos'
+
+const demoShots = { roofer: demoRoofer, electrician: demoElectrician, landscaper: demoLandscaper }
+const examples = demos.map((d) => ({ ...d, img: demoShots[d.slug as keyof typeof demoShots] }))
+// Hero side phones swap screenshots when the visitor picks a trade, so the script needs plain URLs.
+const shots = Object.fromEntries(await Promise.all(examples.map(async (e) => [e.slug, (await getImage({ src: e.img, width: 600 })).src])))
+
+const wa = waLink(quoteMessage)
+const tel = site.phoneDisplay ? `tel:+${site.whatsapp}` : ''
+
+// What a builder leaves to you, and I don't.
+const yourPart = ['Tell me what you do and where you work', 'Send a few photos, if you’ve got them', 'Check it on your phone and say yes']
+const myPart = [
+  'Design and layout',
+  'All the wording, written for you',
+  'Your photos sorted and sized',
+  'Web address registered or moved across',
+  'Set up so Google can find you',
+  'Call, WhatsApp and enquiry buttons',
+  'Tested on real phones',
+  'Launch, and changes once it’s live',
+]
+
+const work = [
+  {
+    name: 'Estancia La Josefina',
+    tag: 'Client website',
+    url: 'https://www.estancialajosefina.com/en',
+    img: josefina,
+    text: 'A remote lodge in Patagonia needed a site that shows the place off and gets proper enquiries. One page, two languages, photos front and centre, and a contact button that’s always in reach.',
+  },
+  {
+    name: 'SoyMenu',
+    tag: 'My own business',
+    url: 'https://soymenu.com.ar/',
+    img: soymenu,
+    text: 'Digital menus for restaurants. Diners scan a QR code at the table, and owners change prices from their phone in seconds.',
+  },
+  {
+    name: 'SoyReserva',
+    tag: 'My own business',
+    url: 'https://soyreserva.com.ar/',
+    img: soyreserva,
+    text: 'Online table bookings for restaurants. Tables, guests and no-shows in one place, without the phone ringing all day.',
+  },
+  {
+    name: 'SoyGestión',
+    tag: 'My own business',
+    url: 'https://soygestion.com.ar/',
+    img: soygestion,
+    text: 'Sales, costs and cash flow for restaurants in one place, so owners stop living in spreadsheets.',
+  },
+]
+
+const faqs = [
+  ['I’ve already got a website. Can you redo it?', 'Yes. I’ll rebuild it and move your web address across, so you keep your domain and your email.'],
+  ['Do I need to write anything?', 'No. Tell me about your business in your own words and I’ll turn it into clear, simple text. You approve everything before it goes live.'],
+  ['Who owns the website?', 'You do. The web address is registered in your name, not mine.'],
+  ['Can I make changes later?', 'Yes. New photos, prices or a new service: just send me a message.'],
+  ['Do I have to get on a call?', 'No. WhatsApp or email is fine. Happy to talk if you’d rather.'],
+  ['Do you use AI?', 'Yes. I use Claude Code for the repetitive coding, the way a plumber uses a power drill instead of a hand drill. You don’t pay a plumber for the drill, you pay for knowing where to drill. I decide what gets built, check every line and test it all before it goes live. Your words and photos come from you.'],
+  ['Where are you based?', 'London. I work with businesses all over the UK, and everything can be done remotely.'],
+  // TODO: add once decided — 'Are there any ongoing costs?' (domain ~£10/yr + your hosting/care plan, if any)
+  // TODO: add once decided — 'How does payment work?' (e.g. half up front, half when you’re happy)
+]
+
+const options = [
+  {
+    title: 'AI website builders',
+    sub: 'Wix, Squarespace, Durable…',
+    rows: [['Who does the work', 'You: prompts, edits and settings'], ['Cost', 'Usually £10–£30 a month, for as long as it’s up'], ['Time', 'Minutes to start, evenings to finish'], ['When you’re stuck', 'A help centre or a chatbot']],
+  },
+  {
+    title: 'A web agency',
+    sub: 'Design studios, marketing firms',
+    rows: [['Who does the work', 'A team you never meet'], ['Cost', 'Often thousands'], ['Time', 'Usually weeks of back and forth'], ['When you’re stuck', 'An account manager']],
+  },
+  {
+    title: 'Me',
+    sub: 'One person, start to finish',
+    me: true,
+    rows: [['Who does the work', 'Me. You send one message'], ['Cost', `From £${site.priceFrom}, fixed`], ['Time', `About ${site.turnaround}`], ['When you’re stuck', 'A message to me, directly']],
+  },
+]
+
+// How I build: plain-English benefit first, the technical bit underneath for anyone who wants it.
+const craft = [
+  ['Opens in a blink', 'People don’t wait for slow sites, and Google ranks fast ones higher. Yours is built to load fast, even on a weak signal.', 'Static pages, optimised images, no page-builder bloat'],
+  ['Google knows what you do, and where', 'Your services, areas and contact details are labelled in the way search engines read, so you show up for “roofer near me”.', 'Schema.org markup, sitemap, proper headings and meta tags'],
+  ['Ready for AI search', 'More people now ask ChatGPT or Google’s AI for a tradesperson. Your site is set up so those assistants can read and understand it.', 'llms.txt, structured data, clean semantic HTML'],
+  ['The right tools, not the trendy ones', 'I pick the technology to suit a small business site, so you don’t pay for, or maintain, anything you don’t need.', 'Astro and Tailwind CSS, hosted on Vercel’s global network'],
+  ['Secure, with nothing to update', 'No WordPress plugins to patch and no login page for hackers to guess. It just keeps working.', 'HTTPS, security headers, no database to break into'],
+  ['Checked by a person, not just a tool', 'Before it goes live I test every page on real phones and check speed, accessibility and every link.', 'Lighthouse, real-device testing, manual review'],
+]
+
+const contactLine = site.whatsapp ? 'WhatsApp me' : 'Email me'
+const contactHref = wa || `mailto:${site.email}?subject=${encodeURIComponent('Website quote')}`
 ---
 
 <BaseLayout
-  title="Thomas Beckford - Senior Next.js React Developer"
-  description="Senior Next.js & React developer with 8+ years experience from Argentina, living in the UK. PayloadCMS specialist available for freelance and full-time opportunities."
-  className="flex flex-col items-center min-h-screen py-16 md:py-24"
+  title="Websites for UK trades & small businesses | Thomas Beckford, London"
+  description={`Professional, mobile-friendly websites for tradespeople and local businesses across the UK. Fixed price from £${site.priceFrom}, live in about ${site.turnaround}. Deal directly with me, Thomas, a London-based software engineer.`}
 >
-  <div class="max-w-7xl mx-auto px-6 w-full">
-    <!-- Main Hero Content -->
-    <section class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center py-12">
-      <!-- Text Content -->
-      <div class="order-2 lg:order-1 text-center lg:text-left space-y-8">
-        <!-- Main Headline -->
-        <div class="space-y-6">
-          <h1 class="text-5xl md:text-6xl xl:text-7xl font-bold leading-tight">
-            My name is
-            <span
-              class="block bg-gradient-to-r from-purple-400 via-blue-400 to-teal-400 bg-clip-text text-transparent animate-gradient-x"
-            >
-              Thomas
-            </span>
-          </h1>
+  <!-- Floating glass nav -->
+  <header class="night-band fixed inset-x-3 top-3 z-40 mx-auto max-w-5xl rounded-full bg-night/90! shadow-[0_8px_30px_-12px_rgb(0_0_0/0.5)] ring-1 ring-white/10 backdrop-blur-xl backdrop-saturate-150">
+    <div class="flex h-14 items-center justify-between pr-2 pl-3">
+      <a href="/" class="flex items-center gap-2.5 font-semibold tracking-tight">
+        <Logo class="size-8" />
+        <span>Thomas Beckford</span>
+      </a>
+      <nav class="flex items-center gap-7 text-sm text-muted">
+        <a href="#work" class="hidden transition hover:text-fg md:inline">Work</a>
+        <a href="#how" class="hidden transition hover:text-fg md:inline">How I build</a>
+        <a href="#pricing" class="hidden transition hover:text-fg md:inline">Pricing</a>
+        <a href="#about" class="hidden transition hover:text-fg md:inline">About</a>
+        <a href="#quote" class="btn-primary min-h-10 px-4 text-sm">Free quote</a>
+      </nav>
+    </div>
+  </header>
 
-          <!-- Subtitle -->
-          <div class="space-y-2">
-            <p class="text-gray-300 text-2xl leading-relaxed">
-              I'm a <strong>software engineer</strong> from
-            </p>
-            <p class="text-gray-300 text-2xl leading-relaxed">
-              Argentina, currently living in the UK
-            </p>
+  <main>
+    <!-- Hero -->
+    <section id="hero" class="relative isolate overflow-hidden pt-32 sm:pt-40">
+      <div aria-hidden="true" class="absolute inset-x-0 top-0 -z-10 h-[700px] bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgb(59_130_246/0.22),transparent)]"></div>
+
+      <div class="mx-auto max-w-5xl px-4 text-center sm:px-6">
+        <p class="inline-flex items-center gap-2.5 rounded-full bg-white/[0.04] px-4 py-1.5 text-sm text-muted ring-1 ring-white/10 ring-inset">
+          <span class="pulse-dot size-2 rounded-full bg-emerald-400"></span>
+          Websites for UK trades &amp; local businesses
+        </p>
+        <h1 class="display mt-7 text-[2.9rem] leading-[0.95] text-balance sm:text-7xl lg:text-[5rem]">
+          <span>See your new website</span>{' '}
+          <span class="text-muted">before you pay a penny.</span>
+        </h1>
+        <p class="mx-auto mt-7 max-w-2xl text-lg text-pretty text-muted sm:text-xl">
+          Type your business name and watch it appear. Like it? I handle the rest: design, wording, web address, Google
+          and launch.
+        </p>
+
+        <form id="try-form" class="card mx-auto mt-9 max-w-2xl space-y-3 p-3 text-left sm:p-4" onsubmit="return false">
+          <fieldset class="flex flex-wrap justify-center gap-1.5">
+            <legend class="sr-only">Your trade</legend>
+            {
+              examples.map((e, i) => (
+                <label class="cursor-pointer rounded-full px-4 py-1.5 text-sm font-medium text-muted transition hover:text-fg has-checked:bg-fg has-checked:text-night">
+                  <input type="radio" name="trade" value={e.slug} checked={i === 1} class="sr-only" />
+                  {e.trade}
+                </label>
+              ))
+            }
+          </fieldset>
+          <div class="grid gap-2 sm:grid-cols-[1fr_1fr_auto]">
+            <input name="name" maxlength="40" placeholder="Business name" aria-label="Business name" autocomplete="organization" class="field" />
+            <input name="area" maxlength="40" placeholder="Area, e.g. Bromley" aria-label="Area" class="field" />
+            <a id="try-cta" href="#quote" class="btn-primary min-h-11">I want this<Icon name="arrow" class="size-4" /></a>
           </div>
-        </div>
-
-        <!-- Tech Stack Preview -->
-        <div class="flex flex-wrap gap-3 justify-center lg:justify-start">
-          <span class="tech-tag react">React</span>
-          <span class="tech-tag nextjs">Next.js</span>
-          <span class="tech-tag nodejs">TailwindCSS</span>
-          <span class="tech-tag cms">PayloadCMS</span>
-          <span class="tech-tag experience">+8 years exp</span>
-        </div>
-
-        <!-- CTA Buttons -->
-        <div
-          class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
-        >
-          <!-- LinkedIn Button -->
-          <a
-            href="https://www.linkedin.com/in/thomas-beckford-07520775/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Connect with Thomas Beckford on LinkedIn"
-            class="btn-primary group"
-          >
-            <span>Let's connect</span>
-            <Image
-              src={Linkedin}
-              alt="LinkedIn icon"
-              width="24"
-              height="24"
-              class="ml-3 transition-transform duration-300 group-hover:scale-110"
-            />
-          </a>
-
-          <!-- Secondary CTA -->
-          <a href="/about" class="btn-secondary group">
-            <span>Learn more about me</span>
-            <svg
-              class="ml-2 w-5 h-5 transition-transform duration-300 group-hover:translate-x-1"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-            </svg>
-          </a>
-        </div>
+        </form>
+        <p class="mt-5 text-sm text-muted">From £{site.priceFrom}, fixed price · Live in about {site.turnaround} · Deal with me directly</p>
       </div>
 
-      <!-- Profile Image -->
-      <div class="order-1 lg:order-2 flex justify-center lg:justify-end">
-        <div class="relative group">
-          <!-- Simple glowing border -->
-          <div
-            class="absolute -inset-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 rounded-2xl blur opacity-30 group-hover:opacity-50 transition duration-500 animate-tilt"
-          >
+      <!-- 3D phone stage: tilts with the pointer, fades into the page -->
+      <figure class="relative mx-auto mt-14 max-w-[820px] px-4 sm:mt-16">
+        <div aria-hidden="true" class="absolute inset-x-[10%] top-[18%] -z-10 h-[70%] rounded-full bg-accent/40 blur-[90px]"></div>
+        <div id="stage" class="relative h-[330px] [perspective:1600px] [mask-image:linear-gradient(to_bottom,#000_62%,transparent)] sm:h-[600px]">
+          <div id="tilt" class="absolute inset-0 transition-transform duration-500 ease-out [transform-style:preserve-3d] [transform:rotateX(var(--rx,10deg))_rotateY(var(--ry,0deg))]">
+            {
+              examples.map((e, i) =>
+                i === 1 ? (
+                  <Phone class="absolute top-0 left-1/2 z-10 w-[40%] -translate-x-1/2 [transform:translateZ(40px)] sm:w-[33%]">
+                    <div id="screen" class="relative aspect-[1/2] overflow-hidden bg-white">
+                      <img id="screen-img" src={shots[e.slug]} alt={`Example ${e.trade.toLowerCase()} website`} />
+                      <!-- the demo renders at a real 390px phone width; a script scales it to the frame -->
+                      <iframe id="try-frame" hidden scrolling="no" title="Live preview of your website" class="absolute top-0 left-0 h-[780px] w-[390px] max-w-none origin-top-left" />
+                    </div>
+                  </Phone>
+                ) : (
+                  <a
+                    href={`/examples/${e.slug}`}
+                    data-side
+                    aria-label={`Example site: ${e.trade.toLowerCase()}`}
+                    class:list={[
+                      'absolute top-0 left-1/2 w-[40%] transition duration-500 hover:brightness-110 sm:w-[33%]',
+                      i === 0 && '-translate-x-[128%] translate-y-[12%] [transform:rotateY(24deg)_translateZ(-60px)]',
+                      i === 2 && 'translate-x-[28%] translate-y-[12%] [transform:rotateY(-24deg)_translateZ(-60px)]',
+                    ]}
+                  >
+                    <Phone>
+                      <img src={shots[e.slug]} alt="" />
+                    </Phone>
+                  </a>
+                ),
+              )
+            }
           </div>
+        </div>
+        <figcaption class="relative -mt-4 text-center text-sm text-muted sm:-mt-6">
+          Your name and area on an example design.{' '}
+          <a id="try-open" href="/examples/electrician" target="_blank" class="font-semibold text-fg underline decoration-accent decoration-2 underline-offset-4">Open it full size ↗</a>
+        </figcaption>
+      </figure>
 
-          <!-- Image wrapper -->
-          <div class="relative glass-card rounded-2xl p-2">
-            <Image
-              src={Thomas}
-              alt="Thomas Beckford - Senior Next.js React Developer"
-              class="rounded-xl w-80 xl:w-96 shadow-2xl transition-transform duration-300 group-hover:scale-[1.02]"
-              loading="eager"
-              style={{
-                maskImage:
-                  'linear-gradient(to bottom, rgba(0,0,0,1) 85%, rgba(0,0,0,0) 100%)',
-                viewTransitionName: 'thomas-1',
-              }}
-            />
+      <div class="mx-auto mt-14 mb-20 flex max-w-xl items-center gap-4 px-4 sm:mb-28 sm:px-6">
+        <Image src={thomas} alt="Thomas Beckford" width={112} height={112} class="size-14 shrink-0 rounded-full bg-[#1d1d22] object-cover object-top ring-2 ring-white/10" />
+        <p class="text-pretty text-muted">
+          <strong class="text-fg">I’m Thomas</strong>, a London-based software engineer with 10+ years’ experience. No
+          agency, no account managers: you deal with me from start to finish.
+        </p>
+      </div>
+    </section>
+
+    <!-- Done for you: the part a website builder leaves to you -->
+    <section id="done" class="light">
+      <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
+        <p class="eyebrow">Done for you</p>
+        <h2 class="h2 mt-4 max-w-3xl">You send one message. <span class="text-muted">I do everything else.</span></h2>
+        <p class="mt-5 max-w-2xl text-lg text-pretty text-muted">
+          No editor to learn, no prompts to write, no settings to figure out. That’s the difference between a website
+          builder and someone who builds websites.
+        </p>
+        <div class="mt-12 grid gap-3 md:grid-cols-[1fr_1.5fr]">
+          <div class="card reveal bg-white p-7 sm:p-8">
+            <h3 class="text-lg font-semibold">Your part</h3>
+            <ol class="mt-6 space-y-5">
+              {
+                yourPart.map((t, i) => (
+                  <li class="flex gap-4">
+                    <span class="flex size-7 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-semibold text-white">{i + 1}</span>
+                    <span class="pt-0.5">{t}</span>
+                  </li>
+                ))
+              }
+            </ol>
+            <p class="mt-8 text-sm text-muted">About ten minutes, all in.</p>
+          </div>
+          <div class="night-band reveal rounded-2xl p-7 sm:p-8">
+            <h3 class="text-lg font-semibold">My part</h3>
+            <ul class="mt-6 grid gap-x-6 gap-y-4 sm:grid-cols-2">
+              {
+                myPart.map((t) => (
+                  <li class="flex gap-3">
+                    <svg viewBox="0 0 24 24" class="mt-1 size-4 shrink-0 text-sky" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                    {t}
+                  </li>
+                ))
+              }
+            </ul>
           </div>
         </div>
       </div>
     </section>
-  </div>
 
-  <!-- Skills Section -->
-  <section class="max-w-6xl mx-auto">
-    <SkillsSlider />
-  </section>
+    <!-- Work -->
+    <section id="work" class="relative isolate overflow-hidden">
+      <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
+        <div class="text-center">
+          <p class="eyebrow">Examples</p>
+          <h2 class="h2 mx-auto mt-4 max-w-2xl"><span>See what yours could look like.</span></h2>
+          <p class="mx-auto mt-5 max-w-2xl text-lg text-pretty text-muted">
+            Three example sites for made-up local businesses, each with its own look. Open one on your phone and imagine
+            your name at the top.
+          </p>
+        </div>
+        <div class="mt-14 grid gap-12 sm:grid-cols-3 sm:gap-8">
+          {
+            examples.map((e) => (
+              <a href={`/examples/${e.slug}`} class="group reveal block">
+                <Phone class="mx-auto w-[230px] transition duration-300 group-hover:-translate-y-2 sm:w-full sm:max-w-[270px]">
+                  <Image src={e.img} alt={`Example ${e.trade.toLowerCase()} website on a phone`} widths={[270, 540]} sizes="270px" />
+                </Phone>
+                <p class="mt-6 text-center text-sm text-muted">Example · {e.trade}</p>
+                <p class="mt-1.5 flex items-center justify-center gap-2 text-lg font-semibold">
+                  {e.name}
+                  <Icon name="arrow" class="size-4 text-sky transition group-hover:translate-x-1" />
+                </p>
+              </a>
+            ))
+          }
+        </div>
+
+        <div class="mt-24 border-t border-line pt-16">
+          <h3 class="display text-2xl sm:text-3xl">Live sites I’ve built</h3>
+          <p class="mt-3 max-w-2xl text-lg text-pretty text-muted">
+            Real and running. One is for a client; the other three are businesses I run myself for restaurants in
+            Argentina, which is why they’re in Spanish.
+          </p>
+          <div class="mt-10 grid gap-3 sm:grid-cols-2">
+            {
+              work.map((w) => (
+                <article class="card spot reveal flex gap-5 p-5 sm:p-6">
+                  <a href={w.url} target="_blank" rel="noopener" class="shrink-0" aria-label={`Visit ${w.name}`}>
+                    <Phone class="w-[110px] sm:w-[130px]">
+                      <Image src={w.img} alt={`${w.name} website on a phone`} widths={[130, 260]} sizes="130px" />
+                    </Phone>
+                  </a>
+                  <div class="py-1">
+                    <p class="text-sm text-muted">{w.tag}</p>
+                    <h4 class="mt-1.5 text-xl font-bold tracking-tight">{w.name}</h4>
+                    <p class="mt-2 text-pretty text-muted">{w.text}</p>
+                    <a href={w.url} target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-1.5 font-semibold text-sky hover:underline">
+                      Visit site ↗
+                    </a>
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison -->
+    <section class="light">
+      <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
+        <p class="eyebrow reveal">Why me</p>
+        <h2 class="h2 reveal mt-4 max-w-2xl">Why not just get AI to build it?</h2>
+        <p class="reveal mt-5 max-w-2xl text-lg text-pretty text-muted">
+          You can. Tools like Wix and Durable will make you a site in minutes. Then the wording, the photos, the domain,
+          Google and every change after are on you.
+        </p>
+        <div class="mt-12 grid items-center gap-4 md:grid-cols-3">
+          {
+            options.map((o) => (
+              <div
+                class:list={[
+                  'reveal rounded-2xl p-7',
+                  o.me ? 'night-band relative ring-2 ring-accent md:py-11' : 'card bg-white',
+                ]}
+              >
+                {o.me && <span class="absolute -top-3 left-7 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-white">Best of both</span>}
+                <h3 class="text-xl font-bold tracking-tight">{o.title}</h3>
+                <p class="mt-1 text-sm text-muted">{o.sub}</p>
+                <dl class="mt-6 space-y-4">
+                  {o.rows.map(([k, v]) => (
+                    <div>
+                      <dt class="text-xs text-muted">{k}</dt>
+                      <dd class="mt-1 font-semibold">{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+                {o.me && <a href="#quote" class="btn-primary mt-8 w-full">Get a free quote</a>}
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- How I build -->
+    <section id="how" class="relative isolate overflow-hidden">
+      <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
+        <div class="grid gap-8 lg:grid-cols-2 lg:items-end">
+          <div>
+            <p class="eyebrow reveal">How I build</p>
+            <h2 class="h2 reveal mt-4"><span>The know-how, without the agency price.</span></h2>
+          </div>
+          <div class="reveal space-y-4 text-lg text-pretty text-muted">
+            <p>
+              I’ve spent over 10 years building websites. These days I use modern tools, AI included, for the repetitive
+              parts, so the work takes days, not weeks.
+            </p>
+            <p>
+              You pay for the experience, not the hours: knowing what your site needs, and checking it’s right before it
+              goes live. Here’s what that gets you.
+            </p>
+          </div>
+        </div>
+        <ul class="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {
+            craft.map(([title, text, tech], i) => (
+              <li class="card spot reveal flex flex-col p-7">
+                <span class="text-sm font-medium text-sky tabular-nums">0{i + 1}</span>
+                <h3 class="mt-3 text-xl font-bold tracking-tight">{title}</h3>
+                <p class="mt-2 flex-1 text-pretty text-muted">{text}</p>
+                <p class="mt-6 border-t border-line pt-4 font-mono text-xs leading-relaxed text-muted">
+                  <span class="text-fg">Under the hood:</span> {tech}
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="reveal mt-10 text-pretty text-muted">
+          Don’t take my word for it.{' '}
+          <a href={`https://pagespeed.web.dev/analysis?url=${encodeURIComponent(site.url + '/')}`} target="_blank" rel="noopener" class="font-semibold text-sky hover:underline">Test this page on Google PageSpeed ↗</a>{' '}
+          and compare it with any website you like.
+        </p>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="light">
+      <div class="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 sm:py-28 md:grid-cols-2 md:items-center">
+        <div>
+          <p class="eyebrow">Pricing</p>
+          <h2 class="h2 mt-4">A fixed price. No surprises.</h2>
+          <p class="mt-5 text-lg text-pretty text-muted">
+            The price depends on how many pages you need. Tell me about your business and I’ll give you a fixed quote
+            before any work starts. No hourly rates, no long contracts.
+          </p>
+        </div>
+        <div class="night-band relative isolate overflow-hidden rounded-2xl p-8 ring-1 ring-white/10 sm:p-10">
+          <p class="text-sm text-muted">Business website</p>
+          <p class="display mt-3 text-7xl">
+            <span class="align-top text-2xl font-semibold tracking-normal text-muted">from</span> £{site.priceFrom}
+          </p>
+          <p class="mt-3 text-muted">Live in about {site.turnaround} once I have your details.</p>
+          <ul class="mt-7 space-y-3 border-t border-line pt-7">
+            {
+              ['Mobile-friendly design', 'Services and contact pages', 'Click-to-call, WhatsApp and enquiry form', 'Photo gallery and reviews', 'Set up for Google and your domain'].map((i) => (
+                <li class="flex items-center gap-3">
+                  <span class="flex size-5 items-center justify-center rounded-full bg-accent/20 text-xs text-sky">✓</span>
+                  {i}
+                </li>
+              ))
+            }
+          </ul>
+          <a href="#quote" class="btn-primary mt-9 w-full text-lg">Get a free quote<Icon name="arrow" class="size-4" /></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="light border-t border-line">
+      <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 sm:py-28 md:grid-cols-[300px_1fr]">
+        <Image src={thomas} alt="Thomas Beckford" widths={[300, 600]} sizes="300px" class="w-60 rounded-[2rem] bg-[#e8e2d6] shadow-[0_30px_60px_-30px_rgb(0_0_0/0.4)] sm:w-[300px]" />
+        <div>
+          <p class="eyebrow">About me</p>
+          <h2 class="h2 mt-4">Hi, I’m Thomas.</h2>
+          <div class="mt-5 max-w-2xl space-y-4 text-lg text-pretty text-muted">
+            <p>
+              I’ve spent over 10 years building websites and software for startups, agencies and my own businesses. I
+              live in London.
+            </p>
+            <p>
+              Plenty of good local firms are let down by their website, or don’t have one at all. I build them properly,
+              quickly and at a fair price, and you deal with me the whole way through.
+            </p>
+          </div>
+          <a href={site.linkedin} target="_blank" rel="noopener" class="btn-ghost mt-7">See my LinkedIn ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="light border-t border-line">
+      <div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 sm:py-28">
+        <p class="eyebrow">FAQ</p>
+        <h2 class="h2 mt-4">Questions</h2>
+        <div class="mt-10 space-y-3">
+          {
+            faqs.map(([q, a]) => (
+              <details class="card group bg-white px-6 py-5 open:bg-white">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold tracking-tight">
+                  {q}
+                  <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent/10 text-xl text-accent transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <p class="mt-3 pr-10 text-pretty text-muted">{a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Quote -->
+    <section id="quote" class="relative isolate overflow-hidden">
+      <div aria-hidden="true" class="absolute inset-x-0 bottom-0 -z-10 h-[600px] bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgb(59_130_246/0.25),transparent)]"></div>
+      <div class="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 sm:py-28 md:grid-cols-2">
+        <div>
+          <p class="eyebrow">Free quote</p>
+          <h2 class="display mt-4 text-[2.6rem] leading-[0.98] sm:text-6xl"><span>Let’s get your phone</span>{' '}<span class="text-muted">ringing.</span></h2>
+          <p class="mt-6 text-lg text-pretty text-muted">
+            Tell me a bit about your business and I’ll come back to you with a fixed price. No obligation, no hard sell.
+          </p>
+          <p class="mt-3 text-muted">Something like “I’m a plumber in Croydon, how much for a website?” is plenty.</p>
+          <div class="mt-8 flex flex-col gap-3 sm:items-start">
+            {wa && <a href={wa} class="btn-whatsapp">WhatsApp me</a>}
+            {tel && <a href={tel} class="btn-ghost">Call {site.phoneDisplay}</a>}
+            <a href={`mailto:${site.email}`} class="text-lg font-semibold text-sky hover:underline">{site.email}</a>
+          </div>
+        </div>
+
+        <form id="quote-form" class="card space-y-4 p-6 backdrop-blur-xl sm:p-8">
+          <label class="block">
+            <span class="text-sm font-semibold">Your name</span>
+            <input name="name" required autocomplete="name" class="field mt-1.5" />
+          </label>
+          <label class="block">
+            <span class="text-sm font-semibold">Your business and area</span>
+            <input name="business" required placeholder="e.g. Electrician in Bromley" class="field mt-1.5" />
+          </label>
+          <label class="block">
+            <span class="text-sm font-semibold">Phone or email</span>
+            <input name="contact" required autocomplete="tel" class="field mt-1.5" />
+          </label>
+          <label class="block">
+            <span class="text-sm font-semibold">Anything else? <span class="font-normal text-muted">(optional)</span></span>
+            <textarea name="message" rows="3" placeholder="Do you have a website already? What do you need?" class="field mt-1.5"></textarea>
+          </label>
+          <button class="btn-primary w-full text-lg">Send<Icon name="arrow" class="size-4" /></button>
+          <p class="text-center text-sm text-muted">Opens {site.whatsapp ? 'WhatsApp' : 'your email app'} with your message ready to send.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative overflow-hidden border-t border-line">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 pt-10 text-sm text-muted sm:flex-row sm:justify-between sm:px-6">
+      <p class="flex items-center gap-2"><Logo class="size-6" /> © {new Date().getFullYear()} Thomas Beckford · London, UK</p>
+      <p>
+        <a href={`mailto:${site.email}`} class="hover:text-fg">{site.email}</a> ·
+        <a href={site.linkedin} target="_blank" rel="noopener" class="hover:text-fg">LinkedIn</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Floating dock: contact is always one tap away -->
+  <nav aria-label="Contact" class="dock-in fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 flex items-center gap-1.5 rounded-full bg-night/75 p-1.5 shadow-[0_24px_60px_-12px_rgb(0_0_0/0.65)] ring-1 ring-white/10 backdrop-blur-xl backdrop-saturate-150 sm:hidden">
+    {tel && <a href={tel} aria-label="Call Thomas" class="flex size-12 shrink-0 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/10 ring-inset transition active:scale-90"><Icon name="phone" /></a>}
+    {wa && <a href={wa} aria-label="WhatsApp Thomas" class="flex size-12 shrink-0 items-center justify-center rounded-full bg-whatsapp text-white transition active:scale-90"><Icon name="chat" /></a>}
+    <a href="#quote" class="flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-accent font-medium text-white transition active:scale-[0.97]">Get a free quote<Icon name="arrow" class="size-4" /></a>
+  </nav>
 </BaseLayout>
+
+<script>
+  // Hero phones tilt toward the pointer; cards get a glow that follows it. Skipped for reduced motion and touch.
+  const fine = matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches
+  const tilt = document.getElementById('tilt')!
+  if (fine) {
+    document.getElementById('hero')!.addEventListener('pointermove', (e) => {
+      const x = e.clientX / innerWidth - 0.5
+      const y = e.clientY / innerHeight - 0.5
+      tilt.style.setProperty('--ry', `${x * 14}deg`)
+      tilt.style.setProperty('--rx', `${10 - y * 8}deg`)
+    })
+    document.addEventListener('pointermove', (e) => {
+      const el = (e.target as Element).closest<HTMLElement>('.spot')
+      if (!el) return
+      const r = el.getBoundingClientRect()
+      el.style.setProperty('--x', `${e.clientX - r.left}px`)
+      el.style.setProperty('--y', `${e.clientY - r.top}px`)
+    })
+  }
+</script>
+
+
+<script define:vars={{ shots }}>
+  // Live preview: the centre phone loads the chosen demo with the visitor's name and area; the side phones show the other two trades.
+  const tryForm = document.getElementById('try-form')
+  const frame = document.getElementById('try-frame')
+  const open = document.getElementById('try-open')
+  const sides = document.querySelectorAll('[data-side]')
+  new ResizeObserver(([e]) => (frame.style.scale = e.contentRect.width / 390)).observe(document.getElementById('screen'))
+  const previewUrl = () => {
+    const f = new FormData(tryForm)
+    const params = new URLSearchParams()
+    for (const k of ['name', 'area']) {
+      const v = String(f.get(k) ?? '').trim()
+      if (v) params.set(k, v)
+    }
+    return `/examples/${f.get('trade')}${params.size ? '?' + params : ''}`
+  }
+  let timer
+  tryForm.addEventListener('input', () => {
+    clearTimeout(timer)
+    timer = setTimeout(() => {
+      const trade = new FormData(tryForm).get('trade')
+      Object.keys(shots).filter((s) => s !== trade).forEach((s, i) => {
+        sides[i].href = `/examples/${s}`
+        sides[i].querySelector('img').src = shots[s]
+      })
+      frame.addEventListener('load', () => (frame.hidden = false), { once: true })
+      frame.src = open.href = previewUrl()
+    }, 350)
+  })
+  // Carry what they typed into the quote form, so asking costs them nothing extra.
+  document.getElementById('try-cta').addEventListener('click', () => {
+    const f = new FormData(tryForm)
+    const trade = tryForm.querySelector('input[name=trade]:checked').parentElement.textContent.trim()
+    const name = String(f.get('name') ?? '').trim()
+    const area = String(f.get('area') ?? '').trim()
+    document.querySelector('#quote-form input[name=business]').value = [trade + (area ? ` in ${area}` : ''), name].filter(Boolean).join(', ')
+    const msg = document.querySelector('#quote-form textarea[name=message]')
+    if (!msg.value) msg.value = `I'd like a site like the ${trade.toLowerCase()} example.`
+  })
+</script>
+
+<script define:vars={{ whatsapp: site.whatsapp, email: site.email }}>
+  // ponytail: no backend — the form hands off to WhatsApp/email. Swap for a form service if replies get lost.
+  document.getElementById('quote-form').addEventListener('submit', (e) => {
+    e.preventDefault()
+    const f = Object.fromEntries(new FormData(e.target))
+    const text = `Hi Thomas, I'm ${f.name} (${f.business}). ${f.message ? f.message + ' ' : ''}You can reach me on ${f.contact}.`
+    location.href = whatsapp
+      ? `https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`
+      : `mailto:${email}?subject=${encodeURIComponent('Website quote: ' + f.business)}&body=${encodeURIComponent(text)}`
+  })
+</script>

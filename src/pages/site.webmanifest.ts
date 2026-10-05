@@ -1,0 +1,16 @@
+import { site } from '@/site'
+
+export const GET = () =>
+  Response.json({
+    name: `${site.name} — Websites for local businesses`,
+    short_name: site.name,
+    start_url: '/',
+    display: 'standalone',
+    background_color: '#08080a',
+    theme_color: '#08080a',
+    icons: [
+      { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+      { src: '/icon-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+    ],
+  })

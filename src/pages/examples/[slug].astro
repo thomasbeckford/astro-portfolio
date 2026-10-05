@@ -1,0 +1,273 @@
+---
+import '@fontsource-variable/oswald'
+import '@fontsource-variable/space-grotesk'
+import '@fontsource-variable/fraunces'
+import { Image } from 'astro:assets'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import Icon from '@/components/Icon.astro'
+import { demos, type Demo } from '@/demos'
+
+export const getStaticPaths = () => demos.map((d) => ({ params: { slug: d.slug }, props: d }))
+
+const d = Astro.props as Demo
+const t = d.theme
+const [introA, introB] = d.intro.split('{area}')
+const tel = `tel:${d.phone.replace(/\s/g, '')}`
+const wa = `https://wa.me/44${d.phone.replace(/\s/g, '').slice(1)}?text=${encodeURIComponent(`Hi ${d.name}, I'd like a quote.`)}`
+
+// What we'd give a real client: Google-readable business details. Reviews left out, they're samples.
+// ponytail: schema.org has no Landscaper type, the closest parent does the job.
+const schemaType = { roofer: 'RoofingContractor', electrician: 'Electrician' }[d.slug] ?? 'HomeAndConstructionBusiness'
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': schemaType,
+  name: d.name,
+  description: d.intro.replace('{area}', d.area),
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  image: new URL(d.hero.src, Astro.site).href,
+  telephone: `+44${d.phone.replace(/\s/g, '').slice(1)}`,
+  areaServed: d.areas.map((name) => ({ '@type': 'City', name })),
+  hasOfferCatalog: { '@type': 'OfferCatalog', name: d.trade, itemListElement: d.services.map(([name]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } })) },
+}
+const vars = [
+  `--accent:${d.accent}`,
+  `--accent-ink:${d.accentInk}`,
+  `--font:${t.font}`,
+  `--bg:${t.bg}`,
+  `--surface:${t.surface}`,
+  `--ink:${t.ink}`,
+  `--r:${t.radius}`,
+  `--rb:${t.btnRadius}`,
+  `--caps:${t.caps ? 'uppercase' : 'none'}`,
+].join(';')
+
+const h = 'font-(family-name:--font) font-bold tracking-tight [text-transform:var(--caps)]'
+const h2 = `${h} text-3xl sm:text-5xl`
+// Buttons: flat fills, no sheen or glow.
+const btn = 'inline-flex min-h-13 items-center justify-center gap-2.5 rounded-(--rb) px-6 text-lg font-semibold tracking-tight transition hover:brightness-110 active:scale-[0.98]'
+const btnAccent = `${btn} bg-(--accent) text-(--accent-ink)`
+const btnInk = `${btn} bg-(--ink) text-(--bg)`
+const btnGlass = `${btn} bg-white/10 text-white ring-1 ring-white/25 ring-inset backdrop-blur-md hover:bg-white/20`
+const btnLine = `${btn} ring-1 ring-(--ink)/15 ring-inset hover:bg-(--ink)/5 hover:ring-(--ink)/30`
+const card = 'rounded-(--r) bg-(--surface)'
+const btnWa = `${btn} bg-[#1faa59] text-white`
+---
+
+<BaseLayout
+  title={`${d.name} | ${d.trade} in ${d.area} (example site)`}
+  description={`An example website for a made-up ${d.trade.toLowerCase()}, built by Thomas Beckford to show what a local trade website can look like.`}
+  demo
+>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <div style={vars} class="min-h-screen bg-(--bg) text-(--ink)">
+    <!-- Honest label: this business doesn't exist -->
+    <div class="bg-[#17150f] px-4 py-2.5 text-center font-sans text-sm text-[#f5f2ec]">
+      <span id="demo-banner">Example site for a made-up business, built by Thomas Beckford.</span>{' '}
+      <a href="/#quote" class="font-semibold whitespace-nowrap underline underline-offset-2">Want one like it? →</a>
+    </div>
+
+    <header class="sticky top-0 z-30 border-b border-(--ink)/10 bg-(--bg)/95 backdrop-blur">
+      <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+        <p class="leading-tight">
+          <span class={`block text-xl ${h}`} data-p="name">{d.name}</span>
+          <span class="block text-xs text-(--ink)/60">{d.trade} · <span data-p="area">{d.area}</span></span>
+        </p>
+        <a href={tel} aria-label={`Call ${d.phone}`} class={`${btnAccent} size-11 min-h-11 shrink-0 px-0! text-sm whitespace-nowrap sm:w-auto sm:px-4!`}>
+          <Icon name="phone" class="size-4" />
+          <span class="hidden sm:inline">{d.phone}</span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      {
+        t.hero === 'overlay' && (
+          <section class="relative isolate overflow-hidden bg-black text-white">
+            <Image src={d.hero} alt={d.heroAlt} widths={[640, 960, 1600]} sizes="100vw" loading="eager" class="absolute inset-0 -z-10 size-full object-cover opacity-50" />
+            <div class="mx-auto max-w-6xl px-4 pt-20 pb-14 sm:px-6 sm:pt-32 sm:pb-24">
+              <p class="inline-block rounded-(--rb) bg-(--accent) px-3 py-1 text-sm font-bold tracking-widest text-(--accent-ink) uppercase" data-p="area">{d.area}</p>
+              <h1 class={`mt-5 max-w-3xl text-5xl leading-[0.95] text-balance sm:text-7xl ${h}`}>{d.headline}</h1>
+              <p class="mt-5 max-w-xl text-lg text-pretty text-white/85">{introA}<span data-p="area">{d.area}</span>{introB}</p>
+              <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+                <a href={tel} class={btnAccent}><Icon name="phone" />Call {d.phone}</a>
+                <a href="#quote" class={btnGlass}>Get a free quote<Icon name="arrow" /></a>
+              </div>
+            </div>
+            <div class="border-t border-white/15 bg-black/40">
+              <ul class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-4 font-semibold sm:flex-row sm:gap-8 sm:px-6">
+                {d.ticks.map((tick) => <li><span class="text-(--accent)">✓</span> {tick}</li>)}
+              </ul>
+            </div>
+          </section>
+        )
+      }
+      {
+        t.hero === 'split' && (
+          <section class="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-10 pb-14 sm:px-6 sm:pt-16 md:grid-cols-[1.1fr_1fr]">
+            <div>
+              <p class="flex items-center gap-2 text-sm font-semibold">
+                <span class="size-2.5 rounded-full bg-green-500" /> Taking bookings this week
+              </p>
+              <h1 class={`mt-4 text-5xl leading-[1] text-balance sm:text-6xl ${h}`}>
+                {d.headline.split('. ')[0]}.{' '}
+                <span class="bg-(--accent) px-1 text-(--accent-ink) [box-decoration-break:clone]">{d.headline.split('. ').slice(1).join('. ')}</span>
+              </h1>
+              <p class="mt-5 max-w-xl text-lg text-pretty text-(--ink)/70">{introA}<span data-p="area">{d.area}</span>{introB}</p>
+              <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+                <a href={tel} class={btnAccent}><Icon name="phone" />Call {d.phone}</a>
+                <a href="#quote" class={btnInk}>Get a free quote<Icon name="arrow" /></a>
+              </div>
+              <ul class="mt-8 grid gap-2 font-semibold sm:grid-cols-3">
+                {d.ticks.map((tick) => <li class={`${card} px-4 py-3 text-sm`}>✓ {tick}</li>)}
+              </ul>
+            </div>
+            <Image src={d.hero} alt={d.heroAlt} widths={[480, 960]} sizes="(min-width: 768px) 45vw, 100vw" loading="eager" class="aspect-[4/3] w-full rounded-(--r) object-cover md:aspect-[4/5]" />
+          </section>
+        )
+      }
+      {
+        t.hero === 'stacked' && (
+          <section class="mx-auto max-w-6xl px-4 pt-6 pb-14 sm:px-6 sm:pt-10">
+            <Image src={d.hero} alt={d.heroAlt} widths={[640, 960, 1600]} sizes="100vw" loading="eager" class="aspect-[4/3] w-full rounded-(--r) object-cover sm:aspect-[21/9]" />
+            <div class="mx-auto mt-10 max-w-3xl text-center">
+              <h1 class={`text-[2.75rem] leading-[1.02] font-semibold text-balance sm:text-7xl ${h}`}>{d.headline}</h1>
+              <p class="mx-auto mt-5 max-w-xl text-lg text-pretty text-(--ink)/70">{introA}<span data-p="area">{d.area}</span>{introB}</p>
+              <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+                <a href={tel} class={btnAccent}><Icon name="phone" />Call {d.phone}</a>
+                <a href="#quote" class={btnLine}>Get a free quote<Icon name="arrow" /></a>
+              </div>
+              <ul class="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-(--ink)/80 italic">
+                {d.ticks.map((tick) => <li>{tick}</li>)}
+              </ul>
+            </div>
+          </section>
+        )
+      }
+
+      <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+        <h2 class={h2}>What we do</h2>
+        <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {
+            d.services.map(([title, text], i) => (
+              <li class={`${card} p-6`}>
+                <p class={`text-sm font-bold text-(--accent) ${t.hero === 'split' ? '' : 'hidden'}`}>0{i + 1}</p>
+                <h3 class={`text-xl ${h}`}>{title}</h3>
+                <p class="mt-2 text-pretty text-(--ink)/70">{text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="bg-(--surface)">
+        <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+          <h2 class={h2}>Recent jobs</h2>
+          <ul class="mt-8 grid gap-4 sm:grid-cols-3">
+            {
+              d.gallery.map(([img, caption]) => (
+                <li>
+                  <Image src={img} alt={caption} widths={[480, 800]} sizes="(min-width: 640px) 33vw, 100vw" class="aspect-[4/3] w-full rounded-(--r) object-cover" />
+                  <p class="mt-2 text-sm text-(--ink)/70">{caption}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <section class="mx-auto grid max-w-6xl gap-12 px-4 py-14 sm:px-6 sm:py-20 md:grid-cols-[1fr_1.4fr]">
+        <div>
+          <h2 class={h2}>Areas we cover</h2>
+          <ul id="areas" class="mt-6 flex flex-wrap gap-2">
+            {d.areas.map((a) => <li class="rounded-(--r) border border-(--ink)/20 px-4 py-1.5">{a}</li>)}
+          </ul>
+          <p class="mt-4 text-(--ink)/70">Not on the list? Give us a ring, we probably cover you.</p>
+        </div>
+        <div>
+          <h2 class={h2}>What customers say</h2>
+          <p class="mt-2 text-sm text-(--ink)/55">Sample reviews. On your site, these are your real Google reviews.</p>
+          <ul class="mt-6 space-y-4">
+            {
+              d.reviews.map(([quote, who]) => (
+                <li class={`${card} p-5`}>
+                  <p class="text-(--accent)" aria-label="5 stars">★★★★★</p>
+                  <p class="mt-2 text-pretty">“{quote}”</p>
+                  <p class="mt-2 text-sm font-semibold text-(--ink)/60">{who}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <section id="quote" class="bg-(--ink) text-(--bg)">
+        <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 sm:py-20 md:grid-cols-2">
+          <div>
+            <h2 class={h2}>Get a free quote</h2>
+            <p class="mt-4 text-lg text-pretty opacity-75">{d.pitch}</p>
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a href={tel} class={btnAccent}><Icon name="phone" />Call {d.phone}</a>
+              <a href={wa} class={btnWa}><Icon name="chat" />WhatsApp us</a>
+            </div>
+          </div>
+          <form id="demo-form" class="space-y-4 rounded-(--r) bg-(--bg) p-6 text-(--ink) sm:p-8 [&_.field]:rounded-(--r) [&_.field]:text-[#111]">
+            <label class="block">
+              <span class="font-semibold">Name</span>
+              <input name="name" required autocomplete="name" class="field mt-1" />
+            </label>
+            <label class="block">
+              <span class="font-semibold">Phone</span>
+              <input name="phone" type="tel" required autocomplete="tel" class="field mt-1" />
+            </label>
+            <label class="block">
+              <span class="font-semibold">What do you need?</span>
+              <textarea name="message" rows="3" class="field mt-1"></textarea>
+            </label>
+            <button class={`${btnAccent} w-full`}>Send enquiry</button>
+            <p id="demo-note" class={`hidden ${card} p-4 text-sm`} role="status">
+              This is an example, so nothing was sent. On your own site, enquiries land straight in your inbox or WhatsApp.
+              <a href="/#quote" class="font-semibold underline">Get a quote for yours →</a>
+            </p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mx-auto max-w-6xl px-4 pt-8 pb-28 text-sm text-(--ink)/60 sm:px-6 sm:pb-10">
+      <p><span data-p="name">{d.name}</span> · <span data-p="area">{d.area}</span> · {d.phone}</p>
+      <p class="mt-2">Example site by <a href="/" class="font-semibold text-(--ink) underline">Thomas Beckford</a>. Business, reviews and phone number are made up.</p>
+    </footer>
+
+    <!-- Floating dock: always one tap from a call, a message or a quote -->
+    <nav aria-label="Contact" class="dock-in fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 flex items-center gap-1.5 rounded-full bg-[#0c0c0e]/75 p-1.5 shadow-[0_24px_60px_-12px_rgb(0_0_0/0.65)] ring-1 ring-white/10 backdrop-blur-xl backdrop-saturate-150 sm:hidden">
+      <a href={tel} aria-label={`Call ${d.name}`} class="flex size-12 shrink-0 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/10 ring-inset transition active:scale-90"><Icon name="phone" /></a>
+      <a href={wa} aria-label="WhatsApp" class="flex size-12 shrink-0 items-center justify-center rounded-full bg-[#1faa59] text-white transition active:scale-90"><Icon name="chat" /></a>
+      <a href="#quote" class="flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-(--accent) font-semibold text-(--accent-ink) transition active:scale-[0.97]">Free quote<Icon name="arrow" class="size-4" /></a>
+    </nav>
+  </div>
+</BaseLayout>
+
+<script>
+  // ?name=Smith+Roofing&area=Bromley turns the demo into a personalised mock-up (cold outreach links, the preview on /).
+  const q = new URLSearchParams(location.search)
+  const clean = (k: string) => q.get(k)?.trim().slice(0, 40)
+  const name = clean('name')
+  const area = clean('area')
+  for (const [key, value] of [['name', name], ['area', area]]) {
+    if (value) document.querySelectorAll(`[data-p="${key}"]`).forEach((el) => (el.textContent = value))
+  }
+  if (area) {
+    const list = document.getElementById('areas')!
+    list.replaceChildren(list.firstElementChild!)
+    list.firstElementChild!.textContent = area
+  }
+  if (name) {
+    document.title = `${name} | Website preview`
+    document.getElementById('demo-banner')!.textContent = `Website mock-up for ${name}, made by Thomas Beckford. Not live yet.`
+  }
+
+  document.getElementById('demo-form')!.addEventListener('submit', (e) => {
+    e.preventDefault()
+    document.getElementById('demo-note')!.classList.remove('hidden')
+  })
+</script>
