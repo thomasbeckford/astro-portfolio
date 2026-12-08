@@ -87,7 +87,7 @@ const input = 'mt-1 min-w-0 bg-transparent text-lg font-semibold sm:text-xl trac
     </div>
     <div class="grid gap-10 px-4 pt-28 sm:grid-cols-2 sm:px-8">
       <div class="max-w-sm">
-        <p class="text-xs tracking-[0.25em] text-(--accent) uppercase">{h.kicker}</p>
+        <p class="text-xs tracking-[0.25em] text-white/80 uppercase">{h.kicker}</p>
         <p class="mt-3 text-lg leading-snug text-pretty">{h.lede}</p>
         <a href="#contact" class="mt-4 inline-block font-semibold underline decoration-(--accent) decoration-2 underline-offset-8 hover:text-(--accent)">{h.cta}</a>
       </div>
@@ -119,7 +119,7 @@ const input = 'mt-1 min-w-0 bg-transparent text-lg font-semibold sm:text-xl trac
       </div>
       <div data-poster-copy class="relative grid gap-6 px-4 pt-24 text-white sm:px-8 md:grid-cols-[1fr_auto] md:pt-28">
         <div class="max-w-xl">
-          <p class="text-sm text-(--accent)">{h.kicker}</p>
+          <p class="text-sm text-white/85">{h.kicker}</p>
           <p class="mt-3 text-3xl leading-[1.05] font-semibold tracking-[-0.04em] text-balance sm:text-5xl">{h.lede}</p>
         </div>
         {h.head && <p class="max-w-[16ch] text-xl leading-tight font-medium tracking-[-0.03em] md:text-right md:text-3xl">{h.head}</p>}
@@ -154,7 +154,7 @@ const input = 'mt-1 min-w-0 bg-transparent text-lg font-semibold sm:text-xl trac
     <Nav d={d} />
     <Vid {...v} class="absolute inset-0 -z-20 size-full" />
     <div class="absolute inset-0 -z-10 bg-linear-to-t from-black/85 via-black/20 to-black/40"></div>
-    <p class="text-sm font-semibold tracking-[0.2em] text-(--accent) uppercase">{h.kicker}</p>
+    <p class="text-sm font-semibold tracking-[0.2em] text-white/80 uppercase">{h.kicker}</p>
     <h1 data-letters class="mt-4 max-w-[12ch] font-(family-name:--display) text-[19vw] leading-[0.84] uppercase sm:text-[12vw] lg:text-[10.5vw]">{h.head}</h1>
     <div class="mt-8 flex flex-wrap items-end justify-between gap-8">
       <p class="max-w-md text-lg text-white/85">{h.lede}</p>
@@ -170,7 +170,7 @@ const input = 'mt-1 min-w-0 bg-transparent text-lg font-semibold sm:text-xl trac
     <header class="relative z-20 flex items-center justify-between gap-4 py-6">
       <a href="#top" class="flex items-center gap-2.5 font-(family-name:--display) text-base font-black tracking-tight uppercase sm:text-xl"><span class="size-3.5 rounded-full bg-(--accent)"></span>{d.mark}</a>
       <nav aria-label={`${d.name} menu`} class="hidden gap-10 text-base font-semibold lg:flex">
-        <a href="#live" class="hover:text-(--accent)">Live scores</a><a href="#tournaments" class="hover:text-(--accent)">Tournaments</a><a href="#menu" class="hover:text-(--accent)">Menu</a><a href="#venues" class="hover:text-(--accent)">Venues</a>
+        <a href="#live" class="hover:text-white/70">Live scores</a><a href="#tournaments" class="hover:text-white/70">Tournaments</a><a href="#menu" class="hover:text-white/70">Menu</a><a href="#venues" class="hover:text-white/70">Venues</a>
       </nav>
       <a href="#book" class="rounded-full bg-(--accent) px-6 py-3 text-base font-bold whitespace-nowrap text-(--on-accent)">{h.cta}</a>
     </header>
@@ -194,7 +194,7 @@ const input = 'mt-1 min-w-0 bg-transparent text-lg font-semibold sm:text-xl trac
         <fieldset aria-labelledby="book-where" class="min-w-0 rounded-[1.5rem] border-b border-white/10 px-3 pt-3 pb-4 lg:col-span-3 sm:px-4">
           <div class="flex items-center justify-between gap-3 px-2">
             <span id="book-where" class="text-[0.7rem] font-semibold tracking-widest text-white/70 uppercase sm:text-xs">Where · {(d.venues ?? []).length} venues</span>
-            <button type="button" data-book-near hidden class="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-bold text-(--accent) transition-colors hover:bg-white/5 disabled:opacity-60"><span aria-hidden="true" class="size-2 rounded-full bg-current shadow-[0_0_0_3px_color-mix(in_oklab,currentColor_25%,transparent)]"></span>Near me</button>
+            <button type="button" data-book-near hidden class="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-bold text-white transition-colors hover:bg-white/5 disabled:opacity-60"><span aria-hidden="true" class="size-2 rounded-full bg-current shadow-[0_0_0_3px_color-mix(in_oklab,currentColor_25%,transparent)]"></span>Near me</button>
           </div>
           <div data-book-venues class="-mx-1 mt-1 flex snap-x gap-2 overflow-x-auto p-1 [scrollbar-width:none] lg:[&>label]:flex-[1_1_0]">
             {(d.venues ?? []).map((x, i) => (
@@ -203,7 +203,7 @@ const input = 'mt-1 min-w-0 bg-transparent text-lg font-semibold sm:text-xl trac
                 <span aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-t from-black/85 via-black/40 to-transparent"></span>
                 <input type="radio" name="venue" value={x.name} checked={i === 0} class="peer sr-only" />
                 <span aria-hidden="true" class="absolute top-2.5 right-2.5 grid size-5 scale-0 place-items-center rounded-full bg-(--accent) text-xs font-black text-(--on-accent) peer-checked:scale-100 motion-safe:transition-transform motion-safe:duration-300">✓</span>
-                <span class="block font-(family-name:--display) text-base leading-tight font-black uppercase group-has-[:checked]:text-(--accent) lg:text-sm">{x.name}</span>
+                <span class="block font-(family-name:--display) text-base leading-tight font-black uppercase lg:text-sm">{x.name}</span>
                 <span class="mt-0.5 block text-xs font-semibold whitespace-nowrap text-white/75">{x.city}<span data-book-dist></span></span>
                 <span class="grid grid-rows-[0fr] opacity-0 group-has-[:checked]:grid-rows-[1fr] group-has-[:checked]:opacity-100 motion-safe:transition-[grid-template-rows,opacity] motion-safe:duration-500"><span class="min-h-0 overflow-hidden"><span class="block truncate pt-1 text-xs text-white/90">{x.text}</span></span></span>
               </label>
