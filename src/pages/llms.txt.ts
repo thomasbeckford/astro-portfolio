@@ -30,7 +30,7 @@ ${faqs.map(([q, a]) => `- ${q} ${a}`).join('\n')}
 
 ## Contact
 
-- [WhatsApp Thomas](${whatsapp('Hi Thomas, ')}): ${site.phone}
+- [WhatsApp Thomas](${whatsapp('Hi Thomas, ')})
 - [Email Thomas](mailto:${site.email}): ${site.email}
 - [LinkedIn](${site.linkedin})
 - [GitHub](${site.github})
