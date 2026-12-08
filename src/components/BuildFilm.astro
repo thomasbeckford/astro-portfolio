@@ -1,0 +1,250 @@
+---
+// The hero's film: a site builds itself in a browser (wireframe, headline, the brand's colour floods in, photo, button)
+// and the owner's phone rings with a call from it. Three example sites in turn, on a loop. Nothing to press but pause.
+// Copy, colours, fonts and photos come straight from the example sites in templates.ts.
+import '@fontsource/anton'
+import { getImage } from 'astro:assets'
+import { demos } from '@/templates'
+import { photos } from '@/components/kit/media'
+
+const fonts = { archivo: "'Archivo Variable'", anton: "'Anton'", geist: "'Geist Variable'", oswald: "'Oswald Variable'", shoulders: "'Big Shoulders Display Variable'" }
+const size = { anton: 11, archivo: 6.4, geist: 6.6, oswald: 9, shoulders: 10 } // headline size in cqi, per font's width
+const sites = await Promise.all(['roofer', 'decorator', 'joiner'].map(async (slug) => {
+  const d = demos.find((x) => x.slug === slug)!
+  const img = await getImage({ src: photos(slug)[0], width: 900, format: 'webp' })
+  return { ...d, head: d.hero.head ?? d.name, img: img.src }
+}))
+---
+
+<div class="film" data-film>
+  <div class="browser" role="img" aria-label="An example website builds itself, then the owner’s phone rings">
+    <div class="chrome" aria-hidden="true">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="tab" data-film-tab>{sites[0].name}</span>
+      <span class="url"><b></b></span>
+    </div>
+    <div class="view">
+      {sites.map((s, i) => (
+        <div class="page" data-film-page style={`--bg:${s.colors.bg};--fg:${s.colors.fg};--muted:${s.colors.muted};--accent:${s.colors.accent};--on:${s.colors.onAccent};--font:${fonts[s.font]};--size:${size[s.font]}cqi;${i ? 'visibility:hidden' : ''}`} data-name={s.name}>
+          <div class="flood" data-film-flood></div>
+          <div class="nav" data-film-in><span class="logo">{s.name}</span><span class="links"><span>Services</span><span>Work</span><span>Contact</span></span><span class="pill">Call {s.tel}</span></div>
+          <div class="copy">
+            <p class="kicker" data-film-in>{s.hero.kicker}</p>
+            <p class="head" data-film-head>{s.head}</p>
+            <p class="lede" data-film-in>{s.hero.lede}</p>
+            <span class="cta" data-film-in>{s.hero.cta}</span>
+          </div>
+          <div class="photo" data-film-photo><img src={s.img} alt="" loading={i ? 'lazy' : 'eager'} decoding="async" /></div>
+          <!-- The wireframe the page grows out of. -->
+          <div class="sk" data-film-sk aria-hidden="true">
+            <i style="left:5%;top:5.5%;width:16%"></i><i style="left:58%;top:5.5%;width:20%"></i><i style="left:84%;top:4.5%;width:11%;height:4.5%"></i>
+            <i style="left:5%;top:24%;width:24%;height:2%"></i>
+            <i style="left:5%;top:31%;width:44%;height:9%"></i><i style="left:5%;top:43%;width:34%;height:9%"></i>
+            <i style="left:5%;top:58%;width:40%"></i><i style="left:5%;top:63%;width:32%"></i>
+            <i style="left:5%;top:72%;width:17%;height:7%"></i>
+            <i style="left:55%;top:20%;width:40%;height:68%"></i>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="call" data-film-call aria-hidden="true">
+    <span class="ring" data-film-ring><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" /></svg></span>
+    <span class="txt"><b>Incoming call</b><span>From your new website · now</span></span>
+  </div>
+
+  <button type="button" class="pause" data-film-toggle aria-label="Pause the film" hidden>
+    <svg data-icon-pause viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z" /></svg>
+    <svg data-icon-play viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><path d="M8 5v14l11-7z" /></svg>
+  </button>
+</div>
+
+<style>
+  .film {
+    position: relative;
+    aspect-ratio: 16 / 9.4;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    background: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.07) 1px, transparent 0) 0 0 / 22px 22px, #1c2334;
+    padding: clamp(1rem, 4.5%, 3.5rem) clamp(1rem, 6%, 5rem);
+  }
+  .browser {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 0.9rem;
+    background: #f4f4f1;
+    box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.08);
+  }
+  .chrome {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    height: 2.4rem;
+    flex: none;
+    padding: 0 0.9rem;
+    background: #e9e9e5;
+    font: 500 0.75rem/1 var(--font-sans);
+    color: #3b3f47;
+  }
+  .dots { display: flex; gap: 0.35rem; }
+  .dots i { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #c9c9c3; }
+  .tab { padding: 0.45rem 0.8rem; border-radius: 0.5rem 0.5rem 0 0; background: #f4f4f1; align-self: end; white-space: nowrap; }
+  .url { flex: 1; max-width: 22rem; height: 1.5rem; margin-left: auto; margin-right: auto; border-radius: 0.5rem; background: #f4f4f1; display: flex; align-items: center; padding: 0 0.6rem; }
+  .url b { width: 45%; height: 0.35rem; border-radius: 9px; background: #d6d6d0; }
+
+  .view { position: relative; flex: 1; container-type: size; }
+  .page { position: absolute; inset: 0; color: var(--c, var(--fg)); font-family: var(--font); overflow: hidden; }
+  .flood { position: absolute; inset: 0; background: var(--bg); clip-path: circle(150% at 12% 78%); }
+  .nav, .copy, .photo { position: absolute; }
+  .nav { left: 5%; right: 5%; top: 4%; display: flex; align-items: center; justify-content: space-between; font-size: 1.6cqi; }
+  .logo { font-size: 2.2cqi; font-weight: 700; letter-spacing: -0.01em; }
+  .links { display: flex; gap: 2.4cqi; margin-left: auto; margin-right: 3cqi; font-family: var(--font-sans); opacity: 0.8; }
+  .pill { font-family: var(--font-sans); font-weight: 600; padding: 0.9cqi 1.6cqi; border-radius: 0.6cqi; border: 1px solid currentColor; }
+  .copy { left: 5%; top: 22%; width: 46%; }
+  .kicker { font: 600 1.4cqi/1.2 var(--font-sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+  .head { margin-top: 1.6cqi; font-size: var(--size); line-height: 0.95; font-weight: 800; font-synthesis: none; text-transform: none; overflow: hidden; }
+  .lede { margin-top: 2.2cqi; font: 400 1.7cqi/1.45 var(--font-sans); opacity: 0.75; max-width: 34ch; }
+  .cta { display: inline-block; margin-top: 2.6cqi; padding: 1.4cqi 2.4cqi; border-radius: 0.7cqi; background: var(--accent); color: var(--on); font: 600 1.6cqi/1 var(--font-sans); }
+  .photo { left: 55%; top: 20%; width: 40%; height: 68%; overflow: hidden; border-radius: 0.8cqi; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; }
+  .sk { position: absolute; inset: 0; pointer-events: none; visibility: hidden; }
+  .sk i { position: absolute; height: 2.4%; border-radius: 0.5cqi; background: #d9d9d3; transform-origin: left; }
+
+  .call {
+    position: absolute;
+    right: clamp(0.75rem, 3%, 2.5rem);
+    bottom: clamp(0.75rem, 6%, 3.5rem);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.8rem 1.2rem 0.8rem 0.8rem;
+    border-radius: 1.1rem;
+    background: rgb(255 255 255 / 0.92);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 24px 50px -18px rgb(0 0 0 / 0.55);
+    color: #1c2334;
+    font: 400 0.85rem/1.3 var(--font-sans);
+    visibility: hidden;
+    z-index: 5;
+  }
+  .ring { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 0.8rem; background: #1f7a4d; color: #fff; }
+  .ring svg { width: 1.2rem; height: 1.2rem; }
+  .txt { display: grid; }
+  .txt b { font-weight: 600; font-size: 0.95rem; }
+  .txt span { color: #5b6170; }
+  .pause {
+    position: absolute;
+    left: clamp(0.75rem, 1.5%, 1.25rem);
+    bottom: clamp(0.75rem, 1.5%, 1.25rem);
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.75rem;
+    background: rgb(255 255 255 / 0.1);
+    color: rgb(255 255 255 / 0.85);
+    transition: background 0.2s;
+    z-index: 5;
+  }
+  .pause[hidden] { display: none; }
+  .pause:hover { background: rgb(255 255 255 / 0.2); }
+  .pause svg { width: 1rem; height: 1rem; }
+
+  /* Phones: a taller frame, the page stacks (copy above the photo), no nav links. */
+  @media (max-width: 640px) {
+    .film { aspect-ratio: 4 / 5; border-radius: 1rem; padding: 0.75rem 0.75rem 4.5rem; }
+    .chrome { height: 2rem; } .url { display: none; }
+    .links { display: none; }
+    .nav { font-size: 2.8cqi; } .logo { font-size: 4cqi; } .pill { display: none; }
+    .copy { top: 12%; width: 90%; }
+    .kicker { font-size: 2.8cqi; } .head { font-size: calc(var(--size) * 1.7); } .lede { display: none; } .cta { font-size: 3.4cqi; padding: 2.6cqi 4cqi; }
+    .photo { left: 5%; top: auto; bottom: 4%; width: 90%; height: 30%; }
+    .call { left: 0.75rem; right: auto; max-width: calc(100% - 5rem); bottom: 0.75rem; padding: 0.6rem 0.9rem 0.6rem 0.6rem; font-size: 0.8rem; }
+    .pause { left: auto; right: 0.75rem; }
+    .sk i:nth-child(n) { display: none; }
+  }
+  /* The smallest phones: the call strip's fixed padding eats more of the frame, so the frame grows to keep the page whole. */
+  @media (max-width: 360px) { .film { aspect-ratio: 3 / 4.4; } }
+</style>
+
+<script>
+  import { gsap } from 'gsap'
+  import { SplitText } from 'gsap/SplitText'
+  gsap.registerPlugin(SplitText)
+
+  document.querySelectorAll<HTMLElement>('[data-film]').forEach((film) => {
+    const pages = [...film.querySelectorAll<HTMLElement>('[data-film-page]')]
+    const tab = film.querySelector<HTMLElement>('[data-film-tab]')!
+    const call = film.querySelector<HTMLElement>('[data-film-call]')!
+    const ring = film.querySelector<HTMLElement>('[data-film-ring]')!
+    const toggle = film.querySelector<HTMLButtonElement>('[data-film-toggle]')!
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    // The markup is the first site finished, with its call: what reduced motion and no-JS get. The film strips it bare.
+    if (reduced) return
+    toggle.hidden = false
+
+    const tl = gsap.timeline({ repeat: -1, paused: true })
+    const heads = pages.map((p) => new SplitText(p.querySelector('[data-film-head]'), { type: 'chars,words' }))
+    // A page back to bare: light, no words, wireframe undrawn.
+    const reset = (p: HTMLElement, i: number) => {
+      gsap.set(p, { autoAlpha: 1, zIndex: 1, clipPath: 'inset(0% 0% 0% 0%)', '--c': '#1c2334' })
+      gsap.set(p.querySelector('[data-film-flood]'), { clipPath: 'circle(0% at 12% 78%)' })
+      gsap.set(p.querySelectorAll('[data-film-in], [data-film-photo]'), { autoAlpha: 0 })
+      gsap.set(heads[i].chars, { autoAlpha: 0 })
+      gsap.set(p.querySelector('[data-film-sk]'), { autoAlpha: 1 })
+      gsap.set(p.querySelectorAll('[data-film-sk] i'), { autoAlpha: 1 })
+    }
+    pages.forEach((p, i) => {
+      const sk = p.querySelectorAll('[data-film-sk] i')
+      const head = heads[i]
+      const fg = getComputedStyle(p).getPropertyValue('--fg')
+      const next = pages[(i + 1) % pages.length]
+      tl.addLabel(p.dataset.name!)
+        .call(() => {
+          tab.textContent = p.dataset.name!
+          pages.forEach((q) => q !== p && gsap.set(q, { autoAlpha: 0 }))
+          if (i === 0) reset(p, 0)
+        })
+        // The wireframe a beat, then the headline sets in, letter by letter, over its bars.
+        .to([sk[3], sk[4], sk[5], sk[6], sk[7]], { autoAlpha: 0, duration: 0.25 }, '+=0.7')
+        .fromTo(head.chars, { autoAlpha: 0, yPercent: 60 }, { autoAlpha: 1, yPercent: 0, duration: 0.45, ease: 'power3.out', stagger: 0.022 }, '<')
+        // The brand floods in from the button's corner.
+        .to(p.querySelector('[data-film-flood]'), { clipPath: 'circle(150% at 12% 78%)', duration: 1, ease: 'power3.inOut' }, '+=0.15')
+        .to(p, { '--c': fg, duration: 0.6, ease: 'none' }, '<0.25')
+        .to([sk[0], sk[1], sk[2]], { autoAlpha: 0, duration: 0.3 }, '<')
+        // Photo, then the rest of the words and the button.
+        .to(sk[9], { autoAlpha: 0, duration: 0.2 }, '<0.2')
+        .fromTo(p.querySelector('[data-film-photo]'), { autoAlpha: 1, clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: 'power4.inOut' }, '<')
+        .fromTo(p.querySelector('[data-film-photo] img'), { scale: 1.25 }, { scale: 1, duration: 1.2, ease: 'power3.out' }, '<')
+        .to(p.querySelector('[data-film-sk]'), { autoAlpha: 0, duration: 0.3 }, '<0.3')
+        .fromTo(p.querySelectorAll('[data-film-in]'), { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power3.out', stagger: 0.08 }, '<')
+        // And the phone rings.
+        .fromTo(call, { autoAlpha: 0, y: 30, scale: 0.94 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.55, ease: 'back.out(1.6)' }, '+=0.25')
+        .fromTo(ring, { rotate: 0 }, { keyframes: { rotate: [0, -14, 12, -10, 8, -4, 0] }, duration: 0.7, repeat: 1, repeatDelay: 0.25 }, '<0.2')
+        .to(call, { autoAlpha: 0, y: 16, duration: 0.35, ease: 'power2.in' }, '+=1.1')
+        // Wipe off to the next site's bare page underneath.
+        .call(() => { reset(next, (i + 1) % pages.length); gsap.set(p, { zIndex: 2 }) }, undefined, '<0.15')
+        .to(p, { clipPath: 'inset(0% 0% 0% 100%)', duration: 0.6, ease: 'power3.inOut' }, '<')
+    })
+    // Bare from the start, not half-built while the fonts load.
+    reset(pages[0], 0)
+
+    let paused = false
+    let seen = false
+    const sync = () => {
+      if (!paused && seen && !document.hidden) tl.play()
+      else tl.pause()
+      toggle.setAttribute('aria-label', paused ? 'Play the film' : 'Pause the film')
+      toggle.querySelector('[data-icon-pause]')!.toggleAttribute('hidden', paused)
+      toggle.querySelector('[data-icon-play]')!.toggleAttribute('hidden', !paused)
+    }
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync() }).observe(film)
+    document.addEventListener('visibilitychange', sync)
+    toggle.addEventListener('click', () => { paused = !paused; sync() })
+    document.fonts.ready.then(sync)
+  })
+</script>
