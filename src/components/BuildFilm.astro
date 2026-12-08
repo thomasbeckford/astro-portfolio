@@ -63,10 +63,6 @@ const sites = await Promise.all(['roofer', 'decorator', 'joiner'].map(async (slu
   .film {
     position: relative;
     aspect-ratio: 16 / 9.4;
-    overflow: hidden;
-    border-radius: 1.5rem;
-    background: #1c2334;
-    padding: clamp(1rem, 4.5%, 3rem);
   }
   /* Safari-like, same as the preview dialog: traffic lights, the site's name centred in the address field. */
   .browser {
@@ -74,9 +70,9 @@ const sites = await Promise.all(['roofer', 'decorator', 'joiner'].map(async (slu
     flex-direction: column;
     height: 100%;
     overflow: hidden;
-    border-radius: 0.75rem;
+    border-radius: 1rem;
     background: #f2f2f1;
-    box-shadow: 0 30px 60px -25px rgb(0 0 0 / 0.55);
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08), 0 30px 60px -30px rgb(28 35 52 / 0.35);
   }
   .chrome {
     display: grid;
@@ -144,26 +140,26 @@ const sites = await Promise.all(['roofer', 'decorator', 'joiner'].map(async (slu
     width: 2.75rem;
     height: 2.75rem;
     border-radius: 0.75rem;
-    background: rgb(255 255 255 / 0.1);
-    color: rgb(255 255 255 / 0.85);
+    background: rgb(28 35 52 / 0.08);
+    color: #1c2334;
     transition: background 0.2s;
     z-index: 5;
   }
   .pause[hidden] { display: none; }
-  .pause:hover { background: rgb(255 255 255 / 0.2); }
+  .pause:hover { background: rgb(28 35 52 / 0.14); }
   .pause svg { width: 1rem; height: 1rem; }
 
   /* Phones: a taller frame, the page stacks (copy above the photo), no nav links. */
   @media (max-width: 640px) {
-    .film { aspect-ratio: 4 / 5; border-radius: 1rem; padding: 0.75rem 0.75rem 4.5rem; }
+    .film { aspect-ratio: 4 / 5; padding-bottom: 4rem; }
     .chrome { height: 2rem; grid-template-columns: auto 1fr; gap: 0.75rem; } .url { padding: 0.3rem 0.6rem; font-size: 0.6875rem; }
     .links { display: none; }
     .nav { font-size: 2.8cqi; } .logo { font-size: 4cqi; } .pill { display: none; }
     .copy { top: 12%; width: 90%; }
     .kicker { font-size: 2.8cqi; } .head { font-size: calc(var(--size) * 1.7); } .lede { display: none; } .cta { font-size: 3.4cqi; padding: 2.6cqi 4cqi; }
     .photo { left: 5%; top: auto; bottom: 4%; width: 90%; height: 30%; }
-    .call { left: 0.75rem; right: auto; max-width: calc(100% - 5rem); bottom: 0.75rem; padding: 0.6rem 0.9rem 0.6rem 0.6rem; font-size: 0.8rem; }
-    .pause { left: auto; right: 0.75rem; }
+    .call { left: 0; right: auto; max-width: calc(100% - 4rem); bottom: 0; padding: 0.6rem 0.9rem 0.6rem 0.6rem; font-size: 0.8rem; }
+    .pause { left: auto; right: 0; bottom: 0.25rem; }
     .sk i:nth-child(n) { display: none; }
   }
   /* The smallest phones: the call strip's fixed padding eats more of the frame, so the frame grows to keep the page whole. */
