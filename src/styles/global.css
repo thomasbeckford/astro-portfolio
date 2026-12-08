@@ -6,21 +6,21 @@
   --color-fg: #1f2737;
   --color-muted: #5d6577;
   --color-line: rgb(31 39 55 / 0.12);
-  /* Workwear green, in small doses: the slate carries the dark surfaces (Thomas, 2026-11-12: the terracotta read as
-     Claude's brand, the navy as black, and mustard didn't land). */
-  --color-accent: #1f7a4d;
-  /* Accent for small text: #1f7a4d is 4.6:1 on paper, just over AA; this is the safe step. */
-  --color-accent-ink: #18633e;
+  /* The SOY violet, the one hex SoyMenu publishes (Thomas, 2026-12-08: the green wasn't "lo mejorcito"). The ink
+     (night blue) carries the dark surfaces. */
+  --color-accent: #6366f1;
+  /* Accent for small text: #6366f1 is 3.9:1 on paper, under AA; this step is 5.4:1. */
+  --color-accent-ink: #4f46e5;
   /* WhatsApp CTAs wear the ink, not the WhatsApp green nor the slate (Thomas, 2026-12-08: the blue one "cualquiera"). */
   --color-whatsapp: var(--color-fg);
-  /* Text on an accent fill: white on the green is 5.3:1. */
+  /* Text on an accent fill: white on the violet is 4.47:1, the brand's own pairing (accepted in SoyMenu). */
   --color-on-accent: #ffffff;
   /* Fills under on-accent text (buttons, badges): the accent itself; hover goes a step darker. */
-  --color-fill: #1f7a4d;
-  --color-fill-ink: #18633e;
-  /* Club colours for the home's bands and tapes: slate and a pale green next to the accent. */
+  --color-fill: #6366f1;
+  --color-fill-ink: #4f46e5;
+  /* Club colours for the home's bands and tapes: slate and a pale violet next to the accent. */
   --color-navy: #33415c;
-  --color-pop: #d6efe1;
+  --color-pop: #e0e1fc;
   --font-sans: 'Geist Variable', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
   /* Headlines. */
@@ -86,7 +86,7 @@
 @property --color-accent {
   syntax: '<color>';
   inherits: true;
-  initial-value: #1f7a4d;
+  initial-value: #6366f1;
 }
 @utility showcase {
   --color-paper: #07080b;
