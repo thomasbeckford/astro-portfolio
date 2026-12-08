@@ -27,23 +27,23 @@ const step = 'grid size-9 shrink-0 place-items-center rounded-full border border
 const input = 'mt-1 min-w-0 bg-transparent text-lg font-semibold sm:text-xl tracking-normal text-white normal-case outline-none'
 ---
 {h.variant === 'wordmark' && (
-  <section id="top" class="relative isolate flex min-h-[100dvh] flex-col overflow-hidden">
+  <section id="top" class="relative isolate flex min-h-[100dvh] flex-col overflow-hidden text-white">
     <Nav d={d} />
     <Vid {...v} class="absolute inset-0 -z-20 size-full" />
     <div class="absolute inset-0 -z-10 bg-linear-to-b from-black/70 via-black/25 to-black/80"></div>
-    <h1 data-letters class="mt-20 px-3 text-center whitespace-nowrap font-(family-name:--display) leading-[0.82] font-black tracking-tight text-(--accent) uppercase sm:mt-24" style={`font-size:${fit(d.mark, d.font)};font-stretch:125%`}>
+    <h1 data-letters class="mt-20 px-3 text-center whitespace-nowrap font-(family-name:--display) leading-[0.82] font-black tracking-tight text-white uppercase sm:mt-24" style={`font-size:${fit(d.mark, d.font)};font-stretch:125%`}>
       {d.mark}
     </h1>
     <div class="mt-auto grid gap-6 px-4 pb-24 sm:grid-cols-[1fr_auto] sm:pb-10 sm:items-end sm:px-8">
       <div class="max-w-xl">
-        <p class="text-sm tracking-widest text-(--accent) uppercase">{h.kicker}</p>
+        <p class="text-sm tracking-widest text-white/75 uppercase">{h.kicker}</p>
         <p class="mt-3 text-2xl leading-tight font-semibold text-balance sm:text-3xl">{h.lede}</p>
         <div class="mt-6 flex flex-wrap gap-3">
-          <a href="#contact" class="rounded-md bg-(--alt) px-6 py-3.5 font-semibold text-(--on-accent)">{h.cta}</a>
+          <a href="#contact" class="rounded-md bg-(--accent) px-6 py-3.5 font-semibold text-(--on-accent)">{h.cta}</a>
           <a href="#services" class="rounded-md border border-current/40 px-6 py-3.5 font-semibold">Our services</a>
         </div>
       </div>
-      <p class="text-sm text-(--muted) sm:text-right">Call {d.tel}<br />{d.areas.slice(0, 3).join(' · ')}</p>
+      <p class="text-sm text-white/75 sm:text-right">Call {d.tel}<br />{d.areas.slice(0, 3).join(' · ')}</p>
     </div>
   </section>
 )}
@@ -180,7 +180,7 @@ const input = 'mt-1 min-w-0 bg-transparent text-lg font-semibold sm:text-xl trac
       <p class="text-xs font-semibold tracking-[0.25em] text-white/80 uppercase sm:text-sm">{h.kicker}</p>
       <h1 data-letters class="mt-6 font-(family-name:--display) leading-[0.95] font-black tracking-[-0.02em] uppercase">
         <span class="block text-[clamp(1.75rem,6.5vw,5.5rem)]">{head.join(' ')}</span>
-        <span class="block text-(--accent)" style={`font-size:min(${fit(last, d.font, 20)},24dvh)`}>{last}</span>
+        <span class="block text-[color-mix(in_oklab,var(--accent),white_30%)]" style={`font-size:min(${fit(last, d.font, 20)},24dvh)`}>{last}</span>
       </h1>
       <p class="mt-6 max-w-lg text-base text-white/80 sm:text-lg">{h.lede}</p>
     </div>
@@ -189,7 +189,7 @@ const input = 'mt-1 min-w-0 bg-transparent text-lg font-semibold sm:text-xl trac
     <!-- Booking bar. Without JS it submits to the page itself, harmless, with a plain date and number field; motion.ts adds
          day chips and the − + buttons, and answers it instead. -->
     <div class="relative z-20 mx-auto w-full max-w-6xl">
-      <form id="book" data-book action="#venues" class="grid scroll-mt-6 gap-1 rounded-[2rem] border border-(--accent)/45 bg-(--bg)/85 p-2 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.9),0_0_0_8px_color-mix(in_oklab,var(--accent)_10%,transparent)] [color-scheme:dark] backdrop-blur-xl lg:grid-cols-[1fr_auto_auto] lg:items-center">
+      <form id="book" data-book action="#venues" class="grid scroll-mt-6 gap-1 rounded-[2rem] border border-(--accent)/45 bg-(--alt)/85 p-2 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.9),0_0_0_8px_color-mix(in_oklab,var(--accent)_10%,transparent)] [color-scheme:dark] backdrop-blur-xl lg:grid-cols-[1fr_auto_auto] lg:items-center">
         <!-- Where first: every venue in sight, not behind a dropdown. "Near me" (motion.ts) sorts them by distance and picks the nearest. -->
         <fieldset aria-labelledby="book-where" class="min-w-0 rounded-[1.5rem] border-b border-white/10 px-3 pt-3 pb-4 lg:col-span-3 sm:px-4">
           <div class="flex items-center justify-between gap-3 px-2">

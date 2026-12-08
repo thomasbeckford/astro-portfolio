@@ -6,21 +6,21 @@
   --color-fg: #1f2737;
   --color-muted: #5d6577;
   --color-line: rgb(31 39 55 / 0.12);
-  /* Workwear green, in small doses: the slate carries the dark surfaces (Thomas, 2026-11-12: the terracotta read as
-     Claude's brand, the navy as black, and mustard didn't land). */
-  --color-accent: #1f7a4d;
-  /* Accent for small text: #1f7a4d is 4.6:1 on paper, just over AA; this is the safe step. */
-  --color-accent-ink: #18633e;
-  /* WhatsApp CTAs wear the ink, not the WhatsApp green: the green fought the terracotta (Thomas). */
-  --color-whatsapp: #33415c;
-  /* Text on an accent fill: white on the green is 5.3:1. */
+  /* The SOY violet, the one hex SoyMenu publishes (Thomas, 2026-12-08: the green wasn't "lo mejorcito"). The ink
+     (night blue) carries the dark surfaces. */
+  --color-accent: #6366f1;
+  /* Accent for small text: #6366f1 is 3.9:1 on paper, under AA; this step is 5.4:1. */
+  --color-accent-ink: #4f46e5;
+  /* WhatsApp CTAs wear the ink, not the WhatsApp green nor the slate (Thomas, 2026-12-08: the blue one "cualquiera"). */
+  --color-whatsapp: var(--color-fg);
+  /* Text on an accent fill: white on the violet is 4.47:1, the brand's own pairing (accepted in SoyMenu). */
   --color-on-accent: #ffffff;
   /* Fills under on-accent text (buttons, badges): the accent itself; hover goes a step darker. */
-  --color-fill: #1f7a4d;
-  --color-fill-ink: #18633e;
-  /* Club colours for the home's bands and tapes: slate and a pale green next to the accent. */
+  --color-fill: #6366f1;
+  --color-fill-ink: #4f46e5;
+  /* Club colours for the home's bands and tapes: slate and a pale violet next to the accent. */
   --color-navy: #33415c;
-  --color-pop: #d6efe1;
+  --color-pop: #e0e1fc;
   --font-sans: 'Geist Variable', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
   /* Headlines. */
@@ -86,7 +86,7 @@
 @property --color-accent {
   syntax: '<color>';
   inherits: true;
-  initial-value: #1f7a4d;
+  initial-value: #6366f1;
 }
 @utility showcase {
   --color-paper: #07080b;
@@ -161,10 +161,10 @@
   }
 }
 
-/* Radii, one rule: buttons = pill, tags = pill, containers = rounded-3xl, inner pieces = rounded-xl.
+/* Radii, one rule: buttons = rounded-xl, tags = pill, containers = rounded-3xl, inner pieces = rounded-xl.
    Buttons: flat fill, no sheen or glow. Hover darkens, press nudges. */
 @utility btn {
-  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[0.9375rem] font-semibold whitespace-nowrap transition-[background-color,translate,scale,box-shadow] duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97];
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-6 text-[0.9375rem] font-semibold whitespace-nowrap transition-[background-color,translate,scale,box-shadow] duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97];
   & > svg {
     transition: translate 0.2s ease-out;
   }
@@ -176,10 +176,10 @@
   @apply btn bg-fill text-on-accent hover:bg-fill-ink;
 }
 @utility btn-whatsapp {
-  @apply btn text-fg ring-1 ring-fg/20 ring-inset before:size-2 before:rounded-full before:bg-fill hover:bg-whatsapp hover:text-white hover:ring-transparent hover:before:bg-pop; /* quiet next to the primary: a dot, ink on hover */
+  @apply btn text-fg ring-1 ring-fg/20 ring-inset hover:bg-fg/5 hover:ring-fg/30; /* quiet next to the primary: outline, the WhatsApp glyph in ink */
 }
 @utility btn-ghost {
-  @apply btn text-fg ring-1 ring-fg/15 ring-inset hover:bg-white hover:shadow-lg hover:shadow-fg/10 hover:ring-fg/30;
+  @apply btn text-fg ring-1 ring-fg/15 ring-inset hover:bg-fg/5 hover:ring-fg/30; /* fg-relative: works on paper and on the navy band */
 }
 /* Small labels in the tape's voice: Bricolage 800, upper case. */
 @utility eyebrow {
@@ -532,11 +532,6 @@
   #wa-fab > svg {
     animation: ring 9s 5s infinite;
   }
-  @media (hover: hover) {
-    .btn-whatsapp:hover::before {
-      animation: dot-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-  }
 }
 /* A phone on a table: a few fast shakes, then quiet for the rest of the cycle. */
 @keyframes ring {
@@ -554,11 +549,6 @@
   6%,
   9% {
     rotate: 4deg;
-  }
-}
-@keyframes dot-pop {
-  40% {
-    scale: 1.8;
   }
 }
 
