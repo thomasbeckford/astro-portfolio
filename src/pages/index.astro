@@ -42,13 +42,13 @@ const display = 'font-(family-name:--display) font-extrabold tracking-[-0.025em]
         <a href="#sites" class="nav-link hidden md:inline-flex">Work</a>
         <a href="#services" class="nav-link hidden md:inline-flex">Services</a>
         <a href="#faq" class="nav-link hidden md:inline-flex">Questions</a>
-        <a href={whatsapp} target="_blank" rel="noopener" aria-label="WhatsApp Thomas" class="hidden size-11 place-items-center rounded-full bg-whatsapp text-white transition hover:scale-105 sm:grid"><svg viewBox="0 0 24 24" class="size-5.5" fill="currentColor" aria-hidden="true"><path d={waPath} /></svg></a>
+        <a href={whatsapp} target="_blank" rel="noopener" aria-label="WhatsApp Thomas" class="hidden size-11 place-items-center rounded-xl text-fg ring-1 ring-fg/15 ring-inset transition hover:bg-fg/5 hover:ring-fg/30 sm:grid"><svg viewBox="0 0 24 24" class="size-5.5" fill="currentColor" aria-hidden="true"><path d={waPath} /></svg></a>
         <a href="#contact" class="btn-primary min-h-11 px-5">Get a quote</a>
       </nav>
     </header>
 
     <!-- Phones get a WhatsApp button; it bows out at the contact section. -->
-    <a id="wa-fab" href={whatsapp} target="_blank" rel="noopener" aria-label="WhatsApp Thomas" class="fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] z-30 grid size-14 place-items-center rounded-full bg-whatsapp text-white shadow-xl shadow-black/20 transition-[scale] duration-300 data-off:scale-0 sm:hidden">
+    <a id="wa-fab" href={whatsapp} target="_blank" rel="noopener" aria-label="WhatsApp Thomas" class="fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] z-30 grid size-14 place-items-center rounded-2xl bg-whatsapp text-white shadow-xl shadow-black/20 transition-[scale] duration-300 data-off:scale-0 sm:hidden">
       <svg viewBox="0 0 24 24" class="size-7" fill="currentColor" aria-hidden="true"><path d={waPath} /></svg>
     </a>
 
@@ -64,7 +64,7 @@ const display = 'font-(family-name:--display) font-extrabold tracking-[-0.025em]
             <p class="max-w-2xl text-lg text-pretty text-muted sm:text-xl">For UK small businesses, from trades to pubs, hotels and venues. Fixed price, live in {site.turnaround}, and you pay once you’re happy.</p>
             <div class="flex flex-wrap gap-3 max-sm:w-full">
               <a href={mailto} class="btn-primary min-h-14 px-7 text-base max-sm:w-full">Get a quote<Icon name="arrow" class="size-4" /></a>
-              <a href={whatsapp} target="_blank" rel="noopener" class="btn-whatsapp min-h-14 px-7 text-base max-sm:w-full">WhatsApp me</a>
+              <a href={whatsapp} target="_blank" rel="noopener" class="btn-whatsapp min-h-14 px-7 text-base max-sm:w-full"><svg viewBox="0 0 24 24" class="size-5" fill="currentColor" aria-hidden="true"><path d={waPath} /></svg>WhatsApp me</a>
             </div>
           </div>
         </div>
@@ -74,7 +74,7 @@ const display = 'font-(family-name:--display) font-extrabold tracking-[-0.025em]
 
       <!-- The six template sites (live ones are on /work): a grid of looping scroll-throughs (recorded from each site). -->
       <section id="sites" aria-labelledby="sites-title" class="scroll-mt-20 px-4 pt-20 sm:px-8">
-        <h2 id="sites-title" data-split class:list={[display, 'text-[10vw] leading-[0.95] sm:text-[6vw]']}><span class="block">Pick a look.</span> <span class="block text-accent">Make it yours.</span></h2>
+        <h2 id="sites-title" data-split class:list={[display, 'text-5xl leading-[0.95] sm:text-7xl']}>My designs.</h2>
         <p class="mt-6 max-w-md text-lg text-muted">Full websites, each with its own look, for trades and for hospitality: bars, hotels and venues, with bookings built in. Open one and have a look around.</p>
         <ul class="mt-14 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
           {home.map((c) => <WorkCard c={c} />)}
@@ -91,7 +91,7 @@ const display = 'font-(family-name:--display) font-extrabold tracking-[-0.025em]
         <div class="grid gap-14 lg:grid-cols-[1fr_1.1fr]">
           <div>
             <h2 data-split class:list={[display, 'text-5xl leading-[0.95] sm:text-7xl']}>Three steps. <span class="text-muted">You only do the first one.</span></h2>
-            <a href={whatsapp} target="_blank" rel="noopener" class="btn mt-12 min-h-20 w-full justify-between rounded-2xl bg-whatsapp px-7 text-xl text-white shadow-xl shadow-navy/20 hover:shadow-navy/40 sm:text-2xl">
+            <a href={whatsapp} target="_blank" rel="noopener" class="btn mt-12 min-h-20 w-full justify-between rounded-2xl bg-whatsapp px-7 text-xl text-white hover:bg-fg/90 sm:text-2xl">
               <span class="flex items-center gap-3"><svg viewBox="0 0 24 24" class="size-8" fill="currentColor" aria-hidden="true"><path d={waPath} /></svg>WhatsApp me</span>
               <span class="text-sm font-medium max-sm:hidden">One message, no forms</span>
             </a>
@@ -199,16 +199,29 @@ const display = 'font-(family-name:--display) font-extrabold tracking-[-0.025em]
   </div>
 
   <!-- Site preview: the example opens over the page instead of leaving it. -->
-  <dialog id="preview" aria-labelledby="preview-title" class="m-auto size-full max-h-none max-w-none bg-transparent p-0 backdrop:bg-black/80 backdrop:backdrop-blur-sm sm:h-[min(78dvh,760px)] sm:w-[min(1100px,calc(100vw-4rem))]">
-    <div class="flex size-full flex-col overflow-hidden bg-fill text-on-accent sm:rounded-[1.75rem] sm:p-2 sm:pt-0 sm:shadow-[0_0_90px_-20px] sm:shadow-accent/50">
-      <div class="flex items-center justify-between gap-3 py-2 pr-1 pl-4 text-sm sm:pl-3">
-        <p id="preview-title" data-preview-title class="min-w-0 font-semibold text-ellipsis whitespace-nowrap overflow-hidden"></p>
-        <div class="flex shrink-0 items-center gap-1">
-          <a data-preview-open target="_blank" rel="noopener" class="rounded-full px-3 py-2 font-semibold opacity-70 transition hover:opacity-100">New tab ↗</a>
-          <button type="button" data-preview-close autofocus aria-label="Close preview" class="grid size-10 place-items-center rounded-full bg-on-accent text-2xl leading-none text-accent transition hover:scale-105">×</button>
+  <dialog id="preview" aria-labelledby="preview-title" class="m-auto size-full max-h-none max-w-none bg-transparent p-0 backdrop:bg-black/60 backdrop:backdrop-blur-sm sm:h-[min(80dvh,780px)] sm:w-[min(1140px,calc(100vw-4rem))]">
+    <!-- A browser window, Safari-like: quiet grey bar, traffic lights (the red one closes), the site name in the address field. -->
+    <div class="flex size-full flex-col overflow-hidden bg-[#f2f2f1] text-fg sm:rounded-xl sm:shadow-2xl sm:shadow-black/40 sm:ring-1 sm:ring-black/15">
+      <div class="grid grid-cols-[1fr_minmax(0,28rem)_1fr] items-center gap-2 border-b border-black/10 px-2 py-1.5 sm:px-3">
+        <div class="flex items-center">
+          <button type="button" data-preview-close autofocus aria-label="Close preview" class="group grid min-h-11 place-items-center rounded-lg px-2 text-[0.9375rem] font-semibold text-accent-ink sm:min-w-11 sm:px-0">
+            <span class="sm:hidden">Done</span>
+            <span aria-hidden="true" class="grid size-3 place-items-center rounded-full bg-[#ff5f57] text-[0.6rem] leading-none font-bold text-black/0 ring-1 ring-black/10 transition group-hover:text-black/60 group-focus-visible:text-black/60 max-sm:hidden">×</span>
+          </button>
+          <span aria-hidden="true" class="size-3 rounded-full bg-[#febc2e] ring-1 ring-black/10 max-sm:hidden"></span>
+          <span aria-hidden="true" class="ml-2 size-3 rounded-full bg-[#28c840] ring-1 ring-black/10 max-sm:hidden"></span>
+        </div>
+        <div class="flex min-w-0 items-center justify-center gap-1.5 rounded-lg bg-black/[0.06] px-3 py-1.5 text-sm">
+          <svg viewBox="0 0 24 24" class="size-3.5 shrink-0 text-muted" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
+          <p id="preview-title" data-preview-title class="min-w-0 overflow-hidden font-medium text-ellipsis whitespace-nowrap"></p>
+        </div>
+        <div class="flex justify-end">
+          <a data-preview-open target="_blank" rel="noopener" aria-label="Open in a new tab" title="Open in a new tab" class="grid size-11 place-items-center rounded-lg text-muted transition hover:bg-black/5 hover:text-fg">
+            <svg viewBox="0 0 24 24" class="size-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
+          </a>
         </div>
       </div>
-      <iframe data-preview-frame title="Site preview" class="min-h-0 flex-1 bg-white sm:rounded-[1.25rem]"></iframe>
+      <iframe data-preview-frame title="Site preview" class="min-h-0 flex-1 bg-white"></iframe>
     </div>
   </dialog>
 
