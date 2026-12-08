@@ -20,8 +20,7 @@ const sites = await Promise.all(['roofer', 'decorator', 'joiner'].map(async (slu
   <div class="browser" role="img" aria-label="An example website builds itself, then the owner’s phone rings">
     <div class="chrome" aria-hidden="true">
       <span class="dots"><i></i><i></i><i></i></span>
-      <span class="tab" data-film-tab>{sites[0].name}</span>
-      <span class="url"><b></b></span>
+      <span class="url" data-film-tab>{sites[0].name}</span>
     </div>
     <div class="view">
       {sites.map((s, i) => (
@@ -66,34 +65,35 @@ const sites = await Promise.all(['roofer', 'decorator', 'joiner'].map(async (slu
     aspect-ratio: 16 / 9.4;
     overflow: hidden;
     border-radius: 1.5rem;
-    background: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.07) 1px, transparent 0) 0 0 / 22px 22px, #1c2334;
-    padding: clamp(1rem, 4.5%, 3.5rem) clamp(1rem, 6%, 5rem);
+    background: #1c2334;
+    padding: clamp(1rem, 4.5%, 3rem);
   }
+  /* Safari-like, same as the preview dialog: traffic lights, the site's name centred in the address field. */
   .browser {
     display: flex;
     flex-direction: column;
     height: 100%;
     overflow: hidden;
-    border-radius: 0.9rem;
-    background: #f4f4f1;
-    box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.08);
+    border-radius: 0.75rem;
+    background: #f2f2f1;
+    box-shadow: 0 30px 60px -25px rgb(0 0 0 / 0.55);
   }
   .chrome {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 18rem) 1fr;
     align-items: center;
-    gap: 0.9rem;
     height: 2.4rem;
     flex: none;
     padding: 0 0.9rem;
-    background: #e9e9e5;
+    border-bottom: 1px solid rgb(0 0 0 / 0.08);
     font: 500 0.75rem/1 var(--font-sans);
     color: #3b3f47;
   }
-  .dots { display: flex; gap: 0.35rem; }
-  .dots i { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #c9c9c3; }
-  .tab { padding: 0.45rem 0.8rem; border-radius: 0.5rem 0.5rem 0 0; background: #f4f4f1; align-self: end; white-space: nowrap; }
-  .url { flex: 1; max-width: 22rem; height: 1.5rem; margin-left: auto; margin-right: auto; border-radius: 0.5rem; background: #f4f4f1; display: flex; align-items: center; padding: 0 0.6rem; }
-  .url b { width: 45%; height: 0.35rem; border-radius: 9px; background: #d6d6d0; }
+  .dots { display: flex; gap: 0.4rem; }
+  .dots i { width: 0.65rem; height: 0.65rem; border-radius: 50%; background: #ff5f57; }
+  .dots i:nth-child(2) { background: #febc2e; }
+  .dots i:nth-child(3) { background: #28c840; }
+  .url { padding: 0.4rem 0.8rem; border-radius: 0.5rem; background: rgb(0 0 0 / 0.06); text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
   .view { position: relative; flex: 1; container-type: size; }
   .page { position: absolute; inset: 0; color: var(--c, var(--fg)); font-family: var(--font); overflow: hidden; }
@@ -156,7 +156,7 @@ const sites = await Promise.all(['roofer', 'decorator', 'joiner'].map(async (slu
   /* Phones: a taller frame, the page stacks (copy above the photo), no nav links. */
   @media (max-width: 640px) {
     .film { aspect-ratio: 4 / 5; border-radius: 1rem; padding: 0.75rem 0.75rem 4.5rem; }
-    .chrome { height: 2rem; } .url { display: none; }
+    .chrome { height: 2rem; grid-template-columns: auto 1fr; gap: 0.75rem; } .url { padding: 0.3rem 0.6rem; font-size: 0.6875rem; }
     .links { display: none; }
     .nav { font-size: 2.8cqi; } .logo { font-size: 4cqi; } .pill { display: none; }
     .copy { top: 12%; width: 90%; }

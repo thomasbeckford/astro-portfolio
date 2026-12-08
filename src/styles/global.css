@@ -179,7 +179,7 @@
   @apply btn text-fg ring-1 ring-fg/20 ring-inset hover:bg-fg/5 hover:ring-fg/30; /* quiet next to the primary: outline, the WhatsApp glyph in ink */
 }
 @utility btn-ghost {
-  @apply btn text-fg ring-1 ring-fg/15 ring-inset hover:bg-white hover:shadow-lg hover:shadow-fg/10 hover:ring-fg/30;
+  @apply btn text-fg ring-1 ring-fg/15 ring-inset hover:bg-fg/5 hover:ring-fg/30; /* fg-relative: works on paper and on the navy band */
 }
 /* Small labels in the tape's voice: Bricolage 800, upper case. */
 @utility eyebrow {
