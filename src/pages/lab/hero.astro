@@ -1,0 +1,255 @@
+---
+// Lab: a hero where the visitor's own business is the page. One question, they type their name, and the example site of
+// their trade opens full screen around them wearing it, over the trade's own film; then the offer docks at the bottom.
+// One quiet look for every trade (Geist, sentence case, white on a dark grade): the templates' loud fonts and colour pills
+// read as cheap here (Thomas, 2026-11-12).
+// Untouched, it demos itself (types a made-up name, opens, cycles trades). Not linked from anywhere, noindex.
+import { getImage } from 'astro:assets'
+import { existsSync } from 'node:fs'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import Logo from '@/components/Logo.astro'
+import { demos } from '@/templates'
+import { photos } from '@/components/kit/media'
+import { site as me, whatsapp } from '@/site'
+
+const sites = (
+  await Promise.all(
+    demos.map(async (d) => {
+      const p = photos(d.slug)[0]
+      if (!p) return null
+      return {
+        // the trade's hero film, or its band film where there's no hero one (golf)
+        vid: ['hero', 'band'].map((n) => `/templates/${d.slug}/${n}`).find((v) => existsSync(`public${v}.mp4`)) ?? '',
+        slug: d.slug, trade: d.trade, mark: d.mark, kicker: d.hero.kicker.split(' · ')[0], lede: d.hero.lede, cta: d.hero.cta,
+        img: (await getImage({ src: p, width: 1920, format: 'webp' })).src,
+        css: `--bg:${d.colors.bg};--fg:${d.colors.fg};--accent:${d.colors.accent};--on:${d.colors.onAccent}`,
+      }
+    }),
+  )
+).filter((x) => x !== null)
+const s = sites.find((x) => x.slug === 'roofer') ?? sites[0]
+const quote = (name = '') => `Hi Thomas, I'd like a quote for a website for my business.\n\nBusiness name: ${name}\nWhat we do: \nArea we cover: \nCurrent website (if any): `
+---
+
+<BaseLayout title="Lab: hero | tebeck" description="Hero prototype" noindex>
+  <section class="lh" data-state="ask" data-lab={JSON.stringify({ sites, email: me.email, wa: whatsapp('') })}>
+    <!-- The example site, full screen. Hidden behind a circle of size 0 until a name is in. -->
+    <div class="lh-site" style={s.css} aria-hidden="true">
+      <div class="lh-photo" style={`background-image:url(${s.img})`}>
+        <video muted loop playsinline preload="none" poster={s.img}><source src={`${s.vid}.webm`} type="video/webm" /><source src={`${s.vid}.mp4`} type="video/mp4" /></video>
+      </div>
+      <div class="lh-nav"><span data-mark class="lh-navmark"></span><span class="lh-links"><span>Services</span><span>Our work</span><span>Areas</span><span>Contact</span></span><span class="lh-pill" data-cta>{s.cta}</span></div>
+      <div class="lh-copy">
+        <p class="lh-kick" data-kick>{s.kicker}</p>
+        <p class="lh-mark" data-mark data-big></p>
+        <p class="lh-lede" data-lede>{s.lede}</p>
+        <span class="lh-go"><span data-cta>{s.cta}</span><span aria-hidden="true">→</span></span>
+      </div>
+    </div>
+
+    <div class="lh-panel">
+      <a href="/" aria-label="tebeck, home" class="lh-logo"><Logo class="text-[1.75rem]" /></a>
+      <p class="lh-sub">Websites for UK trades, pubs and venues. Type your name and see yours.</p>
+      <h1 class="lh-q">What’s your business called?</h1>
+      <label class="lh-line"><span class="lh-your">Your website,</span><input id="lh-name" aria-label="Your business name" autocomplete="off" spellcheck="false" maxlength="28" placeholder="Type it here" /></label>
+      <div class="lh-chips" role="group" aria-label="Trade">
+        {sites.map((x) => <button type="button" class="lh-chip" data-s={x.slug} aria-pressed={String(x === s)}>{x.trade}</button>)}
+      </div>
+      <div class="lh-offer">
+        <p>Example built from stock photos. Yours gets your photos and words. Fixed price, live in {me.turnaround}, you pay once you’re happy.</p>
+        <div class="lh-btns">
+          <a data-quote href={`mailto:${me.email}?subject=Website%20quote&body=${encodeURIComponent(quote())}`} class="btn-primary min-h-12 px-6">Get this site</a>
+          <a data-wa href={whatsapp(quote())} target="_blank" rel="noopener" class="btn-whatsapp min-h-12 px-6">WhatsApp me</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lh { position: relative; height: 100svh; min-height: 36rem; overflow: hidden; background: #fff; --ease: cubic-bezier(0.16, 1, 0.3, 1) }
+
+  /* ---- the example site ---- */
+  .lh-site { position: absolute; inset: 0; background: #0c0d10; color: #fff; clip-path: circle(0 at var(--x, 50%) var(--y, 50%)); transition: clip-path 1.1s var(--ease) }
+  .lh[data-state='site'] .lh-site { clip-path: circle(150% at var(--x, 50%) var(--y, 50%)) }
+  .lh-photo { position: absolute; inset: 0; background: center/cover; scale: 1.08; transition: scale 2s var(--ease), opacity 0.45s }
+  .lh-photo video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+  .lh[data-state='site'] .lh-photo { scale: 1 }
+  /* a neutral film grade, not the template's colour: dark at the top for the nav, darker low for the words */
+  .lh-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(8 9 12 / 0.55), rgb(8 9 12 / 0.1) 25%, rgb(8 9 12 / 0.15) 45%, rgb(8 9 12 / 0.8) 78%, rgb(8 9 12 / 0.92)) }
+  .lh-nav { position: absolute; inset: 0 0 auto; display: flex; align-items: center; gap: 2.25rem; padding: 1.5rem clamp(1rem, 4vw, 3rem); font: 500 0.9375rem/1 'Geist Variable', sans-serif }
+  .lh-navmark { margin-right: auto; font-weight: 650; letter-spacing: -0.02em; font-size: 1.0625rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+  .lh-links { display: flex; gap: 2rem; color: rgb(255 255 255 / 0.78) }
+  .lh-pill { flex: none; padding: 0.7rem 1.1rem; border-radius: 0.625rem; background: #fff; color: #0c0d10; font-weight: 600 }
+  .lh-copy { position: absolute; inset: auto 0 var(--dock, 13.5rem); padding: 0 clamp(1rem, 4vw, 3rem); font-family: 'Geist Variable', sans-serif; transition: opacity 0.35s, translate 0.6s var(--ease) }
+  /* the trade's own colour survives as one small mark: the line before the kicker */
+  .lh-kick { display: flex; align-items: center; gap: 0.75rem; font-size: 0.9375rem; font-weight: 500; color: rgb(255 255 255 / 0.8) }
+  .lh-kick::before { content: ''; width: 1.75rem; height: 2px; background: var(--accent) }
+  .lh-mark { margin-top: 0.75rem; font-weight: 600; letter-spacing: -0.045em; line-height: 0.95; white-space: nowrap; font-size: var(--size, 9vw) }
+  .lh-lede { margin-top: 1.25rem; max-width: 32rem; font-size: clamp(1rem, 1.3vw, 1.125rem); line-height: 1.55; color: rgb(255 255 255 / 0.78) }
+  .lh-go { display: inline-flex; gap: 0.6rem; margin-top: 1.75rem; padding: 0.95rem 1.35rem; border-radius: 0.75rem; background: #fff; color: #0c0d10; font-weight: 600 }
+  .lh-swap .lh-copy { opacity: 0; translate: 0 1rem; transition: opacity 0.2s, translate 0.2s }
+  .lh-swap .lh-photo { opacity: 0 }
+
+  /* ---- tebeck's panel: centred question first, then a card docked at the bottom ---- */
+  .lh-panel { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 6rem clamp(1rem, 6vw, 6rem); color: var(--color-fg) }
+  .lh-logo { position: absolute; top: 1.5rem; left: clamp(1rem, 6vw, 6rem); view-transition-name: lh-logo }
+  .lh-q { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.035em; font-size: clamp(2.75rem, 7.5vw, 7rem); line-height: 0.95; text-wrap: balance; view-transition-name: lh-q }
+  .lh-sub { margin-bottom: 1.25rem; font-size: clamp(1rem, 1.4vw, 1.25rem); color: var(--color-muted) }
+  .lh[data-state='site'] .lh-sub { display: none }
+  .lh-line { display: block; margin-top: 2rem; view-transition-name: lh-line }
+  .lh-your { display: none }
+  .lh-line input { width: min(100%, 40rem); padding: 0 0 0.15em; border: 0; border-bottom: 0.08em solid var(--color-fg); border-radius: 0; background: none; outline: none; font-family: var(--font-display); font-weight: 800; letter-spacing: -0.03em; font-size: clamp(1.75rem, 4vw, 3.25rem); color: var(--color-accent) }
+  .lh-line input::placeholder { color: rgb(15 23 42 / 0.3) }
+  .lh-line input:focus { border-bottom-color: var(--color-accent) }
+  .lh-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.75rem; view-transition-name: lh-chips }
+  .lh-chip { min-height: 2.75rem; padding: 0 0.95rem; border-radius: 999px; box-shadow: inset 0 0 0 1.5px rgb(15 23 42 / 0.14); font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: box-shadow 0.2s, background-color 0.2s, color 0.2s }
+  .lh-chip:hover { box-shadow: inset 0 0 0 1.5px var(--color-fg) }
+  .lh-chip[aria-pressed='true'] { background: var(--color-fg); color: #fff; box-shadow: none }
+  .lh-offer { display: none }
+
+  .lh[data-state='site'] .lh-panel {
+    inset: auto 0 0; margin: 0 auto 1rem; width: min(64rem, calc(100% - 2rem)); padding: 1.25rem 1.5rem; border-radius: 1.5rem; background: rgb(255 255 255 / 0.94); backdrop-filter: blur(16px);
+    box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.55); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.75rem 2rem; align-items: center; view-transition-name: lh-card
+  }
+  .lh[data-state='site'] .lh-logo { position: static; grid-column: 1 / -1; display: none }
+  .lh[data-state='site'] .lh-q { display: none }
+  .lh[data-state='site'] .lh-line { margin: 0; display: flex; align-items: baseline; gap: 0.4em; font-family: var(--font-display); font-weight: 800; letter-spacing: -0.03em; font-size: clamp(1.25rem, 2.2vw, 1.75rem) }
+  .lh[data-state='site'] .lh-your { display: inline; color: var(--color-muted) }
+  .lh[data-state='site'] .lh-line input { font-size: inherit; width: auto; flex: 1; min-width: 0; color: var(--color-fg); border-bottom-width: 2px }
+  .lh[data-state='site'] .lh-chips { grid-column: 1; grid-row: 2; margin: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(to right, #000 90%, transparent) }
+  .lh[data-state='site'] .lh-chip { flex: none; min-height: 2.25rem; font-size: 0.8125rem }
+  .lh[data-state='site'] .lh-offer { display: contents }
+  .lh-offer p { grid-column: 1 / -1; grid-row: 3; font-size: 0.8125rem; color: var(--color-muted) }
+  .lh-btns { grid-column: 2; grid-row: 1 / 3; display: flex; gap: 0.5rem }
+
+  @media (max-width: 767px) {
+    .lh-links { display: none }
+    .lh { --dock: 17rem }
+    .lh[data-state='site'] .lh-panel { grid-template-columns: minmax(0, 1fr); padding: 1rem; width: calc(100% - 1rem); margin-bottom: 0.5rem }
+    .lh-btns { grid-column: 1; grid-row: 3 }
+    .lh-btns a { flex: 1 }
+    .lh-offer p { grid-row: 4 }
+  }
+
+  ::view-transition-group(*) { animation-duration: 0.7s; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1) }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lh-site, .lh-photo, .lh-copy { transition: none }
+    .lh-photo { scale: 1 }
+  }
+</style>
+
+<script>
+  type Site = { vid: string; slug: string; trade: string; mark: string; kicker: string; lede: string; cta: string; img: string; css: string }
+  const root = document.querySelector<HTMLElement>('.lh')!
+  const { sites, email, wa } = JSON.parse(root.dataset.lab!) as { sites: Site[]; email: string; wa: string }
+  const input = root.querySelector<HTMLInputElement>('#lh-name')!
+  const site = root.querySelector<HTMLElement>('.lh-site')!
+  const big = site.querySelector<HTMLElement>('[data-big]')!
+  const video = site.querySelector('video')!
+  // The film only plays once the site is open, and never with reduced motion (the poster stays).
+  const playVid = () => { if (!still && root.dataset.state === 'site') video.play().catch(() => {}) }
+  const chips = [...root.querySelectorAll<HTMLButtonElement>('.lh-chip')]
+  const quoteA = root.querySelector<HTMLAnchorElement>('[data-quote]')!
+  const waA = root.querySelector<HTMLAnchorElement>('[data-wa]')!
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+  let cur = sites.find((x) => x.slug === 'roofer') ?? sites[0]
+  let auto = !still
+
+  // Geist 600 runs about 0.55em a letter: size the name to fill the width on one line, capped.
+  const name = () => input.value.trim()
+  function rename() {
+    const n = name() || (auto ? '\u00a0' : cur.mark)
+    site.querySelectorAll<HTMLElement>('[data-mark]').forEach((el) => (el.textContent = n))
+    big.style.setProperty('--size', `min(16vw, 22svh, ${(90 / (n.length * 0.55)).toFixed(2)}vw)`)
+    const q = `Hi Thomas, I'd like a quote for a website for my business.\n\nBusiness name: ${name()}\nWhat we do: ${cur.trade}\nArea we cover: \nCurrent website (if any): `
+    quoteA.href = `mailto:${email}?subject=Website%20quote&body=${encodeURIComponent(q)}`
+    waA.href = wa.replace(/text=.*$/, 'text=' + encodeURIComponent(q))
+  }
+  function paint(d: Site) {
+    cur = d
+    site.setAttribute('style', d.css + (site.style.getPropertyValue('--x') ? `;--x:${site.style.getPropertyValue('--x')};--y:${site.style.getPropertyValue('--y')}` : ''))
+    site.querySelector<HTMLElement>('.lh-photo')!.style.backgroundImage = `url(${d.img})`
+    video.poster = d.img
+    if (d.vid) { video.innerHTML = `<source src="${d.vid}.webm" type="video/webm"><source src="${d.vid}.mp4" type="video/mp4">`; video.load(); playVid() } else video.removeAttribute('src')
+    site.querySelector('[data-kick]')!.textContent = d.kicker
+    site.querySelector('[data-lede]')!.textContent = d.lede
+    site.querySelectorAll('[data-cta]').forEach((el) => (el.textContent = d.cta))
+    chips.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.s === d.slug)))
+    rename()
+  }
+  function pick(d: Site) {
+    if (d === cur) return
+    if (still || root.dataset.state !== 'site') return paint(d)
+    site.classList.add('lh-swap')
+    setTimeout(() => { paint(d); site.classList.remove('lh-swap') }, 260)
+  }
+
+  // The circle opens from where they typed.
+  function open() {
+    if (root.dataset.state === 'site') return
+    const r = input.getBoundingClientRect(), b = root.getBoundingClientRect()
+    site.style.setProperty('--x', `${r.left - b.left + Math.min(r.width / 2, 200)}px`)
+    site.style.setProperty('--y', `${r.top - b.top + r.height / 2}px`)
+    const go = () => { root.dataset.state = 'site'; playVid() }
+    const hadFocus = document.activeElement === input
+    if (still || !document.startViewTransition) go()
+    else document.startViewTransition(go)
+    if (hadFocus) input.focus({ preventScroll: true })
+  }
+
+  let idle = 0
+  input.addEventListener('input', () => {
+    stopAuto()
+    rename()
+    clearTimeout(idle)
+    if (name()) idle = setTimeout(open, 700)
+  })
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && name()) { clearTimeout(idle); open() } })
+  chips.forEach((b) => b.addEventListener('click', () => { stopAuto(); pick(sites.find((x) => x.slug === b.dataset.s)!) }))
+
+  // Untouched, it demos itself: types a made-up name, opens, then cycles trades with other made-up names.
+  const samples: [string, string][] = [['Pennine Roofing', 'roofer'], ['Spark & Sons', 'electrician'], ['Fresh Coat Co', 'decorator'], ['Greenway Gardens', 'landscaper'], ['The Back Nine', 'golf']]
+  let timers: number[] = []
+  const later = (fn: () => void, ms: number) => timers.push(setTimeout(() => auto && fn(), ms))
+  function stopAuto() {
+    if (!auto) return
+    auto = false
+    timers.forEach(clearTimeout)
+    input.value = ''
+    rename()
+  }
+  function typeIn(text: string, at: number) {
+    later(() => { input.value = ''; rename() }, at)
+    ;[...text].forEach((ch, j) => later(() => { input.value += ch; rename() }, at + 80 + j * 70))
+    return at + 80 + text.length * 70
+  }
+  function play() {
+    let t = typeIn(samples[0][0], 1400)
+    later(open, t + 500)
+    t += 5200
+    samples.slice(1).forEach(([n, slug]) => {
+      later(() => pick(sites.find((x) => x.slug === slug) ?? cur), t)
+      t = typeIn(n, t + 350) + 4200
+    })
+    later(play2, t)
+  }
+  // after the first pass it keeps cycling in the open state
+  function play2() {
+    let t = 0
+    samples.forEach(([n, slug]) => {
+      later(() => pick(sites.find((x) => x.slug === slug) ?? cur), t)
+      t = typeIn(n, t + 350) + 4200
+    })
+    later(play2, t)
+  }
+  root.addEventListener('pointerdown', stopAuto)
+  input.addEventListener('focus', stopAuto)
+
+  paint(cur)
+  video.preload = 'auto'
+  big.textContent = ''
+  if (auto) play()
+</script>
