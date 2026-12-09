@@ -4,7 +4,7 @@
 // real, live sites, switched by tabs.
 import { Image } from 'astro:assets'
 import BaseLayout from '@/layouts/BaseLayout.astro'
-import { site, liveWork, whatsapp } from '@/site'
+import { site, liveWork, offer, faqs, whatsapp } from '@/site'
 import me from '@/assets/thombeck.png'
 import app from '@/assets/arquerosya-app.png'
 
@@ -18,7 +18,13 @@ const role: Record<string, string> = {
 const projects = liveWork.map((w) => ({ ...w, host: new URL(w.href).host.replace(/^www\./, ''), text: role[w.name] }))
 ---
 
-<BaseLayout title="Thomas Beckford, web and app developer" description="Websites, iOS and Android apps, and the software behind them, designed and built by Thomas Beckford.">
+<BaseLayout
+  title="Thomas Beckford, web and app developer in London"
+  description="Websites, iOS and Android apps, and the software behind them, designed and built by Thomas Beckford, an independent developer in London. Fixed price, no deposit: you pay once you're happy."
+  schema={[{ '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }]}
+>
+  <!-- The video poster is the LCP: fetch it with the HTML instead of after the CSS. -->
+  <link slot="head" rel="preload" as="image" href={`${projects[0].src}.jpg`} fetchpriority="high" />
   <div class="p">
     <header class="nav">
       <div class="wrap nav-in">
@@ -81,25 +87,17 @@ const projects = liveWork.map((w) => ({ ...w, host: new URL(w.href).host.replace
       <section id="services" class="wrap sect">
         <h2>What I do</h2>
         <ol class="rows">
-          <li>
-            <h3>Websites</h3>
-            <p>A fast, clear site for your business, designed and written with you. Fixed price, agreed before I start, and you only pay once you’re happy with it.</p>
-          </li>
-          <li>
-            <h3>A site you can update yourself</h3>
-            <p>
-              You log in, change a price, a photo or a paragraph, and press publish. No developer in between and no monthly fee for edits. In more than one language if you need it.
-              <small>Built on Payload, an open-source editing panel. Estancia La Josefina runs on it.</small>
-            </p>
-          </li>
-          <li>
-            <h3>iOS and Android apps</h3>
-            <p>One app for both stores, built with React Native. I take it from the first screen to the App Store and Google Play, and keep it updated after. ArquerosYa is one of mine.</p>
-          </li>
-          <li>
-            <h3>Web apps and products</h3>
-            <p>Bookings, payments, logins, dashboards and the backend behind them. The same work I do for my own products, for yours.</p>
-          </li>
+          {
+            offer.map((o) => (
+              <li>
+                <h3>{o.name}</h3>
+                <p>
+                  {o.text}
+                  {o.note && <small>{o.note}</small>}
+                </p>
+              </li>
+            ))
+          }
         </ol>
       </section>
 
@@ -126,6 +124,20 @@ const projects = liveWork.map((w) => ({ ...w, host: new URL(w.href).host.replace
         </ol>
       </section>
 
+      <section id="faq" class="wrap sect">
+        <h2>Questions</h2>
+        <div class="faq">
+          {
+            faqs.map(([q, a]) => (
+              <details>
+                <summary>{q}</summary>
+                <p>{a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </section>
+
       <section id="contact" class="wrap contact">
         <h2>Got a project? <span class="m">Tell me about it.</span></h2>
         <a href={mailto} class="mail">{site.email}</a>
@@ -138,7 +150,7 @@ const projects = liveWork.map((w) => ({ ...w, host: new URL(w.href).host.replace
 
     <footer class="wrap foot">
       <span>© Thomas Beckford</span>
-      <span><a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a> · <a href={site.github} target="_blank" rel="noopener">GitHub</a></span>
+      <span><a href="/work">All work</a> · <a href="/cv">CV</a> · <a href="/privacy">Privacy</a> · <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a> · <a href={site.github} target="_blank" rel="noopener">GitHub</a></span>
     </footer>
   </div>
 </BaseLayout>
@@ -262,6 +274,13 @@ const projects = liveWork.map((w) => ({ ...w, host: new URL(w.href).host.replace
   .facts dt { font-size: 0.85rem; color: var(--muted); }
   .facts dd { font-family: 'Bricolage Grotesque Variable', sans-serif; font-size: 2.2rem; font-weight: 700; letter-spacing: -0.03em; }
 
+  .faq { margin-top: 2.5rem; border-top: 1px solid var(--ink); }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary { display: flex; justify-content: space-between; gap: 1.5rem; padding-block: 1.4rem; cursor: pointer; list-style: none; font-size: 1.1rem; font-weight: 600; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: '+' / ''; color: var(--muted); font-weight: 400; transition: transform 0.2s; }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq p { padding-bottom: 1.5rem; max-width: 40rem; color: var(--muted); line-height: 1.6; text-wrap: pretty; }
   .steps { display: grid; gap: 2rem; margin-top: 2.5rem; }
   .steps li { padding-top: 1.25rem; border-top: 1px solid var(--ink); }
   .steps h3 { margin-block: 0.5rem 0.4rem; }

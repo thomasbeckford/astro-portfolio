@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": false,
   "redirects": [
     { "source": "/(.*)", "has": [{ "type": "host", "value": "www.tebeck.dev" }], "destination": "https://tebeck.dev/$1", "permanent": true },
     { "source": "/(.*)", "has": [{ "type": "host", "value": "tebeck.vercel.app" }], "destination": "https://tebeck.dev/$1", "permanent": true },
@@ -22,6 +23,10 @@
     {
       "source": "/_astro/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/work/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
     }
   ]
 }

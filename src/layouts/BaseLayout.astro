@@ -5,7 +5,9 @@ import '@fontsource-variable/bricolage-grotesque/opsz.css' // optical size follo
 import '@fontsource-variable/jetbrains-mono'
 import '@/styles/global.css'
 import Analytics from '@vercel/analytics/astro'
-import { site, services } from '@/site'
+import { getImage } from 'astro:assets'
+import { site, offer } from '@/site'
+import me from '@/assets/thombeck.png'
 
 interface Props {
   title: string
@@ -19,6 +21,8 @@ const { title, description, noindex = false, schema = [], dark = false } = Astro
 // No trailing slash, so it matches the sitemap and the links (/privacy, not /privacy/).
 const canonical = new URL(Astro.url.pathname.replace(/(.)\/$/, '$1'), Astro.site)
 const ogImage = new URL('/og.png', Astro.site)
+// A real photo for the Person node: og.png is a text card, not a face.
+const photo = new URL((await getImage({ src: me, width: 640, format: 'jpg' })).src, Astro.site)
 
 const person = {
   '@type': 'Person',
@@ -26,28 +30,26 @@ const person = {
   name: site.name,
   jobTitle: site.role,
   url: site.url,
-  image: ogImage.href,
+  image: photo.href,
   email: site.email,
   address: { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' },
-  knowsAbout: ['Websites for tradespeople', 'Small business websites', 'Hospitality websites', 'Websites for hotels, bars and venues', 'Website redesign', 'Local SEO', 'Google Ads', 'Meta Ads', 'Headless CMS', 'Payload CMS', 'Sanity', 'Contentstack', 'Headless WordPress', 'Web applications', 'Dashboards', 'Mobile apps', 'Astro', 'Next.js', 'TanStack Start', 'React', 'React Native', 'Expo', 'TypeScript', 'Node.js', 'PostgreSQL', 'Stripe', 'GSAP', 'n8n', 'Automation'],
+  knowsAbout: ['Websites', 'Web applications', 'iOS and Android apps', 'Headless CMS', 'Payload CMS', 'Sanity', 'Contentstack', 'Headless WordPress', 'Dashboards', 'AI features', 'Automation', 'Astro', 'Next.js', 'TanStack Start', 'React', 'React Native', 'Expo', 'TypeScript', 'Node.js', 'PostgreSQL', 'Stripe'],
   sameAs: [site.linkedin, site.github],
 }
 const business = {
   '@type': 'ProfessionalService',
   '@id': `${site.url}/#business`,
-  name: `${site.name}, websites for local businesses`,
+  name: `${site.name}, web and app development`,
+  description: 'Websites, iOS and Android apps, and the software behind them, designed and built by an independent developer in London.',
   url: site.url,
   image: ogImage.href,
   logo: new URL('/icon-512.png', Astro.site).href,
   email: site.email,
   founder: { '@id': person['@id'] },
   address: person.address,
-  areaServed: [{ '@type': 'Country', name: 'United Kingdom' }],
+  areaServed: [{ '@type': 'Country', name: 'United Kingdom' }, { '@type': 'Place', name: 'Worldwide (remote)' }],
   sameAs: [site.gbp],
-  makesOffer: services.map((x) => ({
-    '@type': 'Offer',
-    itemOffered: { '@type': 'Service', name: x.name, description: x.items.join('. ') },
-  })),
+  makesOffer: offer.map((x) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: x.name, description: x.text } })),
 }
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -111,10 +113,11 @@ const jsonLd = {
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${site.name}: websites that make your phone ring. Fixed price, pay when you’re happy.`} />
+    <meta property="og:image:alt" content={`${site.name}: I build websites and apps, and the software behind them.`} />
     <meta name="twitter:card" content="summary_large_image" />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <slot name="head" />
   </head>
   <body>
     <a href="#main" class="btn-primary fixed top-3 left-3 z-50 -translate-y-24 focus:translate-y-0">Skip to content</a>

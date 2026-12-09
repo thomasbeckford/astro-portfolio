@@ -1,19 +1,22 @@
-import { site, services, faqs, whatsapp } from '@/site'
+import { site, offer, faqs, liveWork, whatsapp } from '@/site'
 
 // llmstxt.org: a plain summary so AI assistants quote the offer right instead of guessing from the page.
+// Everything comes from site.ts, the same data the home renders, so the two never disagree.
 export const GET = () =>
   new Response(
     `# ${site.name}
 
-> Websites for local businesses in the UK, built and looked after by ${site.name}, a London software engineer with ${site.years} years' experience. Fixed price, quoted up front, live in ${site.turnaround}, no deposit: you pay once you're happy. Free hosting. You deal with Thomas directly, not an agency.
+> ${site.name} is an independent web and app developer in London with ${site.years} years' experience. He designs, builds and looks after websites, iOS and Android apps, and the software behind them. Clients work with him directly, not with an agency. Websites get a fixed price agreed before work starts, with no deposit: the client pays once they're happy. A working site is usually ready in ${site.turnaround}.
 
-Thomas builds websites for tradespeople and local businesses (roofers, electricians, plumbers, cafés, salons, gardeners). He also rebuilds old websites for phones, keeping the web address and email. He writes the wording, sets the site up for Google, keeps it up to date and can run Google and Meta ads. He has built for brands like Five Iron Golf and runs his own software products, including SoyMenu (QR menus for 100+ restaurants since 2019).
+Clients range from small businesses to agencies and startups. He also runs his own products: SoyMenu (QR menus and ordering for restaurants, since 2019, 40+ paying restaurants) and ArquerosYa (co-founder; web app plus iOS and Android apps to hire a goalkeeper for a match).
 
-Pricing in short: each website gets a fixed, one-off price, quoted before work starts and paid once the client is happy; hosting free; domain at cost, registered in the client's name; optional monthly care plan; optional Payload CMS editing panel, one-off, so clients change their own words, photos and prices, in more than one language if they need it. Built with Astro for fast content sites, Next.js or TanStack Start with Postgres and Stripe when a site needs bookings, payments or logins, React Native for apps. Also headless CMS work on Sanity, Contentstack or WordPress, and bigger builds (web apps, mobile apps, backend, AI features), priced on quote.
+## What he does
 
-## Services
+${offer.map((o) => `- ${o.name}: ${o.text}${o.note ? ` ${o.note}` : ''}`).join('\n')}
 
-${services.map((x) => `- ${x.name} (${x.price}, ${x.note.charAt(0).toLowerCase() + x.note.slice(1)}): ${x.items.join('; ')}.`).join('\n')}
+## Live work
+
+${liveWork.map((w) => `- [${w.name}](${w.href}): ${w.sub}`).join('\n')}
 
 ## FAQ
 
@@ -21,11 +24,10 @@ ${faqs.map(([q, a]) => `- ${q} ${a}`).join('\n')}
 
 ## Pages
 
-- [Services](${site.url}/#services): editing panels, how it works, add-ons and how pricing works
-- [Bigger jobs](${site.url}/#apps): web apps, mobile apps, backend and APIs, AI features
-- [Example sites](${site.url}/#sites): full example websites for tradespeople and a music venue, one look each, plus a live client site
-- [All work](${site.url}/work): every example site and live client site on one page
-- [FAQ](${site.url}/#faq): ownership, hosting, editing it yourself, tech, AI, redoing an existing site
+- [Home](${site.url}/): what he does, live work, how it works, questions and contact
+- [What I do](${site.url}/#services): websites, editable sites (Payload CMS), iOS and Android apps, web apps
+- [Questions](${site.url}/#faq): price, timing, ownership, editing, tech, AI, location
+- [All work](${site.url}/work): every live client site and example site on one page
 - [CV](${site.url}/cv): experience, stack and how Thomas works with AI agents, for recruiters and tech leads
 
 ## Contact

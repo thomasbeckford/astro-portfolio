@@ -6,8 +6,8 @@ export default defineConfig({
   site: 'https://tebeck.dev',
   // old portfolio pages — keep shared links working
   redirects: {
-    '/about': '/#contact',
-    '/projects': '/#sites',
+    '/about': '/#about',
+    '/projects': '/#work',
     '/companies': '/cv',
     '/skills': '/cv',
   },

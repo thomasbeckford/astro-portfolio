@@ -2,7 +2,7 @@
 
 export const site = {
   name: 'Thomas Beckford',
-  role: 'Senior Full-Stack Engineer & AI Engineer',
+  role: 'Web and app developer',
   url: 'https://tebeck.dev',
   email: 'tebeckford@gmail.com',
   linkedin: 'https://www.linkedin.com/in/thomas-beckford-07520775/',
@@ -14,7 +14,7 @@ export const site = {
   phone: '+44 7917 628713',
 }
 
-// Real, live sites (the home's #sites grid lists them).
+// Real, live sites (the home's #work player and tabs show them).
 export const liveWork = [
   { href: 'https://www.estancialajosefina.com/en', name: 'Estancia La Josefina', sub: 'Live client site · Lodge in Patagonia · Payload CMS', src: '/work/josefina-scroll' },
   { href: 'https://arquerosya.com.ar/', name: 'ArquerosYa', sub: 'Co-founder · Hire a goalkeeper, Argentina', src: '/work/arquerosya-scroll' },
@@ -31,36 +31,22 @@ export const whatsapp = (text: string) => `https://wa.me/${site.phone.replace(/\
 // Enquiry alerts: the n8n flow tebeck.dev runs on itself (tap → Telegram ping + Sheet row, 9:00 reminder after 3 days).
 // 🤔 One-off because it runs on my shared n8n (Railway, ~US$5–10 a month in all, plan unchecked), not one server each.
 
-export const services = [
-  { name: 'Website', price: 'Fixed price', note: "One-off, agreed before I start. You pay once you're happy with it.", items: ['Design and all the wording', 'Mobile-first, fast, set up for Google', 'Call, WhatsApp and enquiry buttons', 'Free hosting, no monthly fee', 'Your domain, in your name'] },
-  { name: 'Edit it yourself', price: 'One-off', note: 'Your own editing panel, built with Payload CMS', items: ['Log in and change words, photos and prices', 'More than one language included', 'No monthly fee to make changes', 'I look after the design, the content is yours'] },
-  { name: 'Care plan', price: 'Monthly', note: 'Optional, cancel any time', items: ['Changes by message: prices, photos, services', 'Backups and security updates', 'Monthly check on speed and Google'] },
-  { name: 'Enquiry alerts', price: 'One-off', note: 'Built with n8n, runs on my server', items: ['Every WhatsApp or email tap pings your phone (Telegram)', 'Logged in a Google Sheet, with where they found you', 'A reminder if one has waited 3 days'] },
-  { name: 'Ads', price: 'Monthly', note: 'Plus your ad budget', items: ['Google Business profile set up and kept fresh', 'Google and Meta ads set up and managed', 'A plain-English report each month'] },
-  { name: 'Web and mobile apps', price: 'On quote', note: 'Bookings, payments, logins, or an app in the stores?', items: ['Web apps with Next.js or TanStack Start', 'Dashboards that show your numbers in plain English', 'iOS and Android apps with React Native', 'Backend, APIs and Postgres databases', 'Payments with Stripe'] },
-  { name: 'Animation', price: 'On quote', note: 'Want people to stop scrolling and look?', items: ['Scroll effects and motion', 'Interactive and 3D bits', 'Still fast on a phone'] },
-  { name: 'Rescue', price: 'On quote', note: "Built something with AI or no-code and it's stuck, buggy or insecure?", items: ['Security and code review', 'Fix the bugs, stabilise it', 'Rebuild or scale what needs it'] },
+// What the home's "What I do" lists. JSON-LD makesOffer and /llms.txt read it too.
+export const offer = [
+  { name: 'Websites', text: 'A fast, clear site for your business, designed and written with you. Fixed price, agreed before I start, and you only pay once you’re happy with it.' },
+  { name: 'A site you can update yourself', text: 'You log in, change a price, a photo or a paragraph, and press publish. No developer in between and no monthly fee for edits. In more than one language if you need it.', note: 'Built on Payload, an open-source editing panel. Estancia La Josefina runs on it.' },
+  { name: 'iOS and Android apps', text: 'One app for both stores, built with React Native. I take it from the first screen to the App Store and Google Play, and keep it updated after. ArquerosYa is one of mine.' },
+  { name: 'Web apps and products', text: 'Bookings, payments, logins, dashboards and the backend behind them. The same work I do for my own products, for yours.' },
 ]
 
-export const steps = [
-  { n: '01', title: 'Send one message', text: 'WhatsApp or email. Tell me what you do and where. Two minutes, no forms.' },
-  { n: '02', title: `See it in ${site.turnaround}`, text: 'I write the words, pick the photos and build it. You get a link to the real site on your phone.' },
-  { n: '03', title: 'Pay when you’re happy', text: 'Tell me what to change. Nothing goes live until you say yes in writing (WhatsApp counts). Then you pay. No deposit.' },
-]
-
+// The home's questions, its FAQPage JSON-LD and /llms.txt. Only what the home already promises: no hosting or care-plan terms.
 export const faqs = [
-  ['How long does it take?', `Usually ${site.turnaround} from your first message to a live site. You see it before it goes live.`],
-  ['I already have a website. Can you redo it?', 'Yes. I rebuild it and move your web address across, so you keep your domain and email.'],
-  ['Do I need to write anything?', 'No. Tell me about your business in your own words and I write it up. You approve everything before it goes live.'],
+  ['How much does it cost?', 'Each website gets a fixed price, agreed before I start. No deposit: you pay once you’re happy with it. Apps and web apps are quoted per project.'],
+  ['How long does it take?', `Usually ${site.turnaround} from your first message to a working site you can open on your phone. Nothing goes live until you say yes.`],
   ['Who owns the website?', 'You do. The domain is registered in your name, not mine.'],
-  ['Can I change the website myself?', `That's what the Edit it yourself add-on is for, a one-off cost. I set up Payload CMS, an editing panel for your site: you log in, change the words, photos and prices, and press publish. No code, no monthly fee. Already on Sanity, Contentstack or WordPress, or need one of them? I work with those too, headless, priced on quote. I look after the design and anything that needs a developer. More than one language comes with it: every word in each language, same login. More than one venue? Payload handles that too, each venue with its own pages, priced on quote.`],
-  ['Do I pay for hosting?', "Hosting is on me: free, for as long as the site is with me. The only yearly cost is your domain: I buy it for you, in your name, and you pay me back what it costs, no markup."],
-  ["I'm on Checkatrade. Do I still need a website?", "It helps. On Checkatrade you sit in a list next to your competitors, and the profile isn't yours. Your own site is just you, under your name, and it's the place to send people from your van, your cards and Google."],
-  ['Can you get me to the top of Google?', "Nobody can honestly promise that. I build the site fast and set up properly for Google, and the Ads plan looks after your Google Business profile, which is what shows up when people nearby search for what you do."],
-  ['Do I have to take the care plan or ads?', 'No. They are optional. Plenty of clients just want the site.'],
-  ['Do you use AI?', "Yes. Claude Code, Codex and the like, for repetitive coding, like a builder uses a power drill. I decide what gets built, check every line and test it on real phones. I also build AI-powered features for clients: chatbots, automation, agentic tools."],
-  ['What do you build it with?', "Whatever fits the job, not one tool for everything. A site that's mostly words and photos, like most trade sites, I build with Astro, so it loads fast even on one bar of signal. Bookings, payments or customer logins get Next.js or TanStack Start, a proper database like Postgres, and Stripe. Apps get React Native. No Wix or WordPress page builders. You don't need to know any of this: you get a fast site that can grow with you."],
-  ['Where are you based?', 'London. I work with businesses across the UK, and everything can be done remotely.'],
-  ['Are there ongoing costs?', `The website is a one-off price and hosting is free. The only yearly cost is your domain, at cost. The care plan and ads are monthly and optional, cancel any time.`],
-  ['What if I don\'t like it?', 'You don\'t pay until you\'re happy with the site. No deposit upfront.'],
+  ['Can I change the website myself?', 'Yes, with an editing panel built on Payload CMS: you log in, change words, photos and prices, and press publish. No code and no monthly fee for edits. Already on Sanity, Contentstack or WordPress? I work with those too.'],
+  ['I already have a website. Can you redo it?', 'Yes. I rebuild it and move your web address across, so you keep your domain and email.'],
+  ['What do you build with?', 'Whatever fits the job. Astro for sites that are mostly words and photos, so they load fast on a phone. Next.js or TanStack Start with Postgres and Stripe when it needs bookings, payments or logins. React Native for iOS and Android apps. No Wix or WordPress page builders.'],
+  ['Do you use AI?', 'Yes. Claude Code, Codex and the like, for repetitive coding, like a builder uses a power drill. I decide what gets built, check every line and test it on real phones. I also build AI features for clients: chatbots, automation, agentic tools.'],
+  ['Where are you based?', 'London. I work with clients across the UK and further afield, all remotely.'],
 ]
