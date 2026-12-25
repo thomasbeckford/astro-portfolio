@@ -24,11 +24,11 @@ ${faqs.map(([q, a]) => `- ${q} ${a}`).join('\n')}
 
 ## Pages
 
-- [Home](${site.url}/): what he does, live work, how it works, questions and contact
-- [What I do](${site.url}/#services): websites, editable sites (Payload CMS), iOS and Android apps, web apps
-- [Questions](${site.url}/#faq): price, timing, ownership, editing, tech, AI, location
+- [Home / CV](${site.url}/): career, companies, own products and stack, for recruiters and tech leads
+- [Websites](${site.url}/websites): what he does for clients, live work, how it works, questions and contact
+- [What I do](${site.url}/websites#services): websites, editable sites (Payload CMS), iOS and Android apps, web apps
+- [Questions](${site.url}/websites#faq): price, timing, ownership, editing, tech, AI, location
 - [All work](${site.url}/work): every live client site and example site on one page
-- [CV](${site.url}/cv): experience, stack and how Thomas works with AI agents, for recruiters and tech leads
 
 ## Contact
 
