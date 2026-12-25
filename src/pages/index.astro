@@ -12,8 +12,6 @@ import salesai from '@/assets/salesai.jpeg'
 import fuel from '@/assets/fuel.svg'
 import spirit from '@/assets/spiritswap.webp'
 import kubik from '@/assets/kubikware.png'
-import flydevs from '@/assets/flydevs.png'
-import flydevsMark from '@/assets/flydevs-mark.png'
 import soymenu from '@/assets/soymenu-mark.svg'
 import mediamoob from '@/assets/mediamoob.webp'
 import mediamoobMark from '@/assets/mediamoob-mark.png'
@@ -36,10 +34,8 @@ const jobs = [
     text: 'Remote consultancy building software for US companies. Full-stack client work with React, TypeScript and Node.' },
   { when: '', company: 'SpiritSwap', logo: spirit, role: 'Frontend web3 developer, contract', place: 'Remote',
     text: 'A decentralised exchange built from scratch, with the focus on performance for traders under load.' },
-  { when: '2018 – 2021', company: 'Kubikware', logo: kubik, role: 'Full-stack web developer', place: 'Buenos Aires',
-    text: 'Node, Express and PostgreSQL back ends with React front ends, including the CMS for the Lévy Gorvy gallery.' },
-  { when: '', company: 'Flydevs', logo: flydevs, role: 'Full-stack web developer', place: 'Buenos Aires',
-    text: 'Sister company of Kubikware. I worked for both, on client projects across the two.' },
+  { when: '2018 – 2021', company: 'Kubikware and Flydevs', logo: kubik, role: 'Full-stack web developer', place: 'Buenos Aires',
+    text: 'Two sister companies, one team. Node, Express and PostgreSQL back ends with React front ends, including the CMS for the Lévy Gorvy gallery.' },
   { when: '2016 – 2018', company: 'Bennu, later Media Moob', logo: mediamoob, role: 'Web developer', place: 'Buenos Aires',
     text: 'One company under two names. Building websites for its clients.' },
 ]
@@ -114,7 +110,7 @@ const mailto = `mailto:${site.email}?subject=${encodeURIComponent('Role')}`
                 <article class="card p-5 sm:p-6">
                   <div class="flex items-center gap-4">
                     <div class="grid size-14 shrink-0 place-items-center overflow-hidden rounded-2xl bg-night p-2.5">
-                      {[j.logo === mediamoob ? mediamoobMark : j.logo === lumenalta ? lumenaltaMark : j.logo === flydevs ? flydevsMark : j.logo].map((l) => <img src={l.src} width={l.width} height={l.height} alt="" class:list={['max-h-full max-w-full object-contain', j.logo === salesai && 'rounded-lg']} loading="lazy" />)}
+                      {[j.logo === mediamoob ? mediamoobMark : j.logo === lumenalta ? lumenaltaMark : j.logo].map((l) => <img src={l.src} width={l.width} height={l.height} alt="" class:list={['max-h-full max-w-full object-contain', j.logo === salesai && 'rounded-lg']} loading="lazy" />)}
                     </div>
                     <div><h3 class="display text-xl sm:text-2xl">{j.company}</h3><p class="text-muted">{j.role}, {j.place}</p></div>
                   </div>
