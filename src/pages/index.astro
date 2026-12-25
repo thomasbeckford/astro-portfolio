@@ -1,317 +1,216 @@
 ---
-// The home (2026-12-09, promoted from /lab/propuesta): a full rethink as Thomas's own site, not a template shop and not SoyMenu in another
-// colour. Ink on white, terracotta in small doses, no scroll animations. The one moment: a Safari window playing his
-// real, live sites, switched by tabs.
+// Lab: career page. One moment (the globe, Buenos Aires to London) on a night hero; everything after it is quiet, on paper.
+// Every logo sits on the same night tile, so marks drawn for dark and light backgrounds read as one set.
+// Pasimedia's clients stay unnamed on purpose (Thomas, 2026-12-12). The home since 2026-12-25; the client landing lives at /websites.
 import { Image } from 'astro:assets'
 import BaseLayout from '@/layouts/BaseLayout.astro'
-import { site, liveWork, offer, faqs, whatsapp } from '@/site'
-import me from '@/assets/thombeck.png'
-import app from '@/assets/arquerosya-app.png'
+import Vid from '@/components/kit/Vid.astro'
+import { site } from '@/site'
+import thomas from '@/assets/thombeck-pro.png'
+import pasimedia from '@/assets/pasimedia.svg'
+import salesai from '@/assets/salesai.jpeg'
+import fuel from '@/assets/fuel.svg'
+import spirit from '@/assets/spiritswap.webp'
+import kubik from '@/assets/kubikware.png'
+import flydevs from '@/assets/flydevs.png'
+import flydevsMark from '@/assets/flydevs-mark.png'
+import soymenu from '@/assets/soymenu-mark.svg'
+import mediamoob from '@/assets/mediamoob.webp'
+import mediamoobMark from '@/assets/mediamoob-mark.png'
+import lumenalta from '@/assets/lumenalta.svg'
+import lumenaltaMark from '@/assets/lumenalta-mark.svg'
+import '@fontsource-variable/manrope'
+import arqueros from '@/assets/arquerosya.png'
 
-const mailto = `mailto:${site.email}?subject=${encodeURIComponent('New project')}`
-const wa = whatsapp('Hi Thomas, I have a project in mind.')
-const role: Record<string, string> = {
-  'Estancia La Josefina': 'Client site for a lodge in Patagonia. Bilingual, and the owners update it themselves.',
-  ArquerosYa: 'Co-founder. Web app plus iOS and Android apps to hire a goalkeeper for your match.',
-  SoyMenu: 'My own product since 2019. QR menus and orders, 40+ restaurants pay for it monthly.',
-}
-const projects = liveWork.map((w) => ({ ...w, host: new URL(w.href).host.replace(/^www\./, ''), text: role[w.name] }))
+const icons = import.meta.glob<{ default: ImageMetadata }>('@/assets/icons/*.svg', { eager: true })
+const icon = (n: string) => Object.entries(icons).find(([p]) => p.endsWith(`/${n}.svg`))![1].default.src
+
+const jobs = [
+  { when: 'Now', company: 'Pasimedia', logo: pasimedia, role: 'Software engineer, part-time', place: 'London, remote',
+    text: 'Digital agency. I lead development on several client projects: marketing sites on Next.js with a headless CMS, and booking platforms that take reservations and payments online, wired to reservation systems, Stripe and the client’s CRM.' },
+  { when: '2023', company: 'SalesAI', logo: salesai, role: 'Senior frontend developer', place: 'Remote',
+    text: 'Dashboards for an AI sales-automation platform: lead-flow metrics, real-time charts and the admin tooling behind them.' },
+  { when: '2022 – 2023', company: 'FUEL', logo: fuel, role: 'Senior frontend engineer', place: 'Remote',
+    text: 'Creator and fan-engagement apps in a Turborepo monorepo. Next.js, React Query and on-chain integrations.' },
+  { when: '2021 – 2022', company: 'Clevertech (now Lumenalta)', logo: lumenalta, role: 'Full-stack engineer', place: 'Remote',
+    text: 'Remote consultancy building software for US companies. Full-stack client work with React, TypeScript and Node.' },
+  { when: '', company: 'SpiritSwap', logo: spirit, role: 'Frontend web3 developer, contract', place: 'Remote',
+    text: 'A decentralised exchange built from scratch, with the focus on performance for traders under load.' },
+  { when: '2018 – 2021', company: 'Kubikware', logo: kubik, role: 'Full-stack web developer', place: 'Buenos Aires',
+    text: 'Node, Express and PostgreSQL back ends with React front ends, including the CMS for the Lévy Gorvy gallery.' },
+  { when: '', company: 'Flydevs', logo: flydevs, role: 'Full-stack web developer', place: 'Buenos Aires',
+    text: 'Sister company of Kubikware. I worked for both, on client projects across the two.' },
+  { when: '2016 – 2018', company: 'Bennu, later Media Moob', logo: mediamoob, role: 'Web developer', place: 'Buenos Aires',
+    text: 'One company under two names. Building websites for its clients.' },
+]
+
+// Jobs without their own dates ran alongside the one above: same period, side by side.
+const periods = jobs.reduce<{ when: string; jobs: typeof jobs }[]>((a, j) => (j.when ? a.push({ when: j.when, jobs: [j] }) : a.at(-1)!.jobs.push(j), a), [])
+
+const press = [
+  ['La Nación', 'https://www.lanacion.com.ar/sabado/alquiler-de-arqueros-la-plataforma-que-ya-es-furor-en-los-partidos-amateurs-nid04052026/'],
+  ['La Capital', 'https://www.lacapital.com.ar/ovacion/arqueros-ya-la-plataforma-que-llego-rosario-salvar-los-equipos-amateurs-n10255205.html'],
+  ['Cadena 3', 'https://www.cadena3.com/noticia/la-argentina-posible/crearon-una-app-de-alquiler-de-arqueros-para-partidos-de-futbol-amateur_550167'],
+  ['El Destape', 'https://www.eldestapeweb.com/deportes/dos-amigos-juntaban-jugar-futbol-no-tenian-arqueros-desarrollaron-app-terminar-ese-problema-2026514182244'],
+]
+
+const products = [
+  { name: 'ArquerosYa', logo: arqueros, href: 'https://arquerosya.com.ar/', src: '/work/arquerosya-scroll', role: 'Co-founder, product and technology',
+    text: 'Amateur football teams book a goalkeeper for tonight’s match. Launched in February 2026 with web, iOS and Android apps, in Buenos Aires, La Plata, Rosario and Córdoba.', press },
+  { name: 'SoyMenu', logo: soymenu, href: 'https://soymenu.com.ar/', src: '/work/soymenu-scroll', role: 'Founder, since 2019',
+    text: 'QR menus and online ordering for restaurants in Argentina. My own business, with 40+ paying restaurants.', press: [] },
+]
+
+const stack = [
+  ['TypeScript', 'typescript'], ['React', 'reactjs'], ['Next.js', 'nextjs'], ['Astro', 'astro'], ['Tailwind CSS', 'tailwindcss'], ['React Query', 'react-query'],
+  ['Node.js', 'nodejs'], ['Express', 'expressjs-light'], ['tRPC', 'tRPC'], ['GraphQL', 'graphql'], ['Supabase', 'supabase'], ['Firebase', 'firebase'],
+  ['AWS', 'aws'], ['Docker', 'docker'], ['Storybook', 'storybook'], ['Figma', 'figma'],
+]
+
+const facts = [
+  ['Based in', 'London since 2025. From Buenos Aires.'],
+  ['Languages', 'Spanish, English, Portuguese.'],
+  ['GitHub', 'On GitHub since 2017, 98 public repositories.'],
+  ['Studied', 'ISIV, and the full-stack course at Digital House, Buenos Aires.'],
+]
+const mailto = `mailto:${site.email}?subject=${encodeURIComponent('Role')}`
 ---
 
-<BaseLayout
-  title="Thomas Beckford, web and app developer in London"
-  description="Websites, iOS and Android apps, and the software behind them, designed and built by Thomas Beckford, an independent developer in London. Fixed price, no deposit: you pay once you're happy."
-  schema={[{ '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }]}
->
-  <!-- The video poster is the LCP: fetch it with the HTML instead of after the CSS. -->
-  <link slot="head" rel="preload" as="image" href={`${projects[0].src}.jpg`} fetchpriority="high" />
-  <div class="p">
-    <header class="nav">
-      <div class="wrap nav-in">
-        <a href="#main" class="name">Thomas Beckford<span class="dot">.</span></a>
-        <nav aria-label="Main">
-          <a href="#work">Work</a>
-          <a href="#services">What I do</a>
-          <a href="#about">About</a>
-          <a href={mailto} class="pbtn pbtn-sm">Email me</a>
-        </nav>
-      </div>
-    </header>
-
-    <main id="main" tabindex="-1">
-      <section class="wrap hero">
-        <div class="hero-text">
-          <p class="kicker">Independent developer in London</p>
-          <h1>I build websites and apps, and the software behind them.</h1>
-          <p class="lede">I’m Thomas. For over ten years I’ve built for the web, for agencies, startups and my own products. You work with me directly: I design it, build it and look after it.</p>
-          <div class="ctas">
-            <a href={mailto} class="pbtn">Start a project</a>
-            <a href={wa} target="_blank" rel="noopener" class="pbtn pbtn-ghost">WhatsApp me</a>
-          </div>
-        </div>
-
-        <div class="stage" id="work">
-        <figure class="browser" aria-label="My work, playing in a browser">
-          <div class="bar">
-            <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="url" data-url>{projects[0].host}</span>
-            <span class="ctrls"><button type="button" class="pause" data-pause aria-label="Pause the video">Pause</button><a class="open" data-open href={projects[0].href} target="_blank" rel="noopener">Visit</a></span>
-          </div>
-          <div class="screen">
-            <video data-video muted playsinline preload="metadata" poster={`${projects[0].src}.jpg`}>
-              <source src={`${projects[0].src}.webm`} type="video/webm" />
-              <source src={`${projects[0].src}.mp4`} type="video/mp4" />
-            </video>
-          </div>
-        </figure>
-        <figure class="phone" aria-label="ArquerosYa, my iOS and Android app">
-          <Image src={app} alt="The ArquerosYa app: a goalkeeper's profile with rating, price and stats" widths={[220, 440]} sizes="11rem" loading="eager" />
-        </figure>
-        </div>
-      </section>
-
-      <section class="wrap" aria-label="Projects">
-        <div class="tabs">
-          {
-            projects.map((p, i) => (
-              <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-tab={i} data-src={p.src} data-host={p.host} data-href={p.href}>
-                <span class="tab-name">{p.name}</span>
-                <span class="tab-text">{p.text}</span>
-                <span class="tab-bar" aria-hidden="true"><span></span></span>
-              </button>
-            ))
-          }
-        </div>
-      </section>
-
-      <section id="services" class="wrap sect">
-        <h2>What I do</h2>
-        <ol class="rows">
-          {
-            offer.map((o) => (
-              <li>
-                <h3>{o.name}</h3>
-                <p>
-                  {o.text}
-                  {o.note && <small>{o.note}</small>}
-                </p>
-              </li>
-            ))
-          }
-        </ol>
-      </section>
-
-      <section id="about" class="wrap sect about">
-        <Image src={me} alt="Thomas Beckford" widths={[320, 640]} sizes="(min-width: 900px) 320px, 60vw" class="me" />
+<BaseLayout title={`${site.name}, career`} description={`${site.name}: ten years of web products, from Buenos Aires to London.`}>
+  <main id="main" class="cv-font">
+    <section class="cvh night-band relative overflow-hidden">
+      <div class="mx-auto grid max-w-6xl items-center gap-6 px-4 pt-10 pb-14 sm:px-6 md:grid-cols-[1.05fr_1fr] md:py-20 lg:px-8">
         <div>
-          <h2>About me</h2>
-          <p class="big">I’m a developer who also runs a business, so I care about what a website does for yours, not just how it looks.</p>
-          <p>In 2019 I started SoyMenu, QR menus and ordering for restaurants, and I still run it. I co-founded ArquerosYa, an app to hire a goalkeeper for your match. Alongside that I build websites and iOS and Android apps for clients, from small businesses to agencies.</p>
-          <dl class="facts">
-            <div><dt>Years on the web</dt><dd>10+</dd></div>
-            <div><dt>Running SoyMenu since</dt><dd>2019</dd></div>
-            <div><dt>Restaurants paying for it</dt><dd>40+</dd></div>
-          </dl>
+          <div class="flex items-center gap-3">
+            <Image src={thomas} alt="" width={112} class="size-14 rounded-full bg-white object-cover object-top" />
+            <p class="leading-tight"><span class="block font-semibold">{site.name}</span><span class="text-muted">Senior full-stack engineer</span></p>
+          </div>
+          <h1 class="display mt-8 text-[2.75rem] leading-[0.95] text-balance sm:text-[4.25rem]">Ten years of web products, from Buenos Aires to London.</h1>
+          <p class="mt-6 max-w-lg text-lg text-pretty text-muted">Banks, agencies and startups, two products of my own with paying users, and a flight across the Atlantic. This is the whole record, with the logos.</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href={mailto} class="btn-primary">Email me</a>
+            <a href={site.linkedin} target="_blank" rel="noopener" class="btn-ghost">LinkedIn</a>
+            <a href={site.github} target="_blank" rel="noopener" class="btn-ghost">GitHub</a>
+          </div>
         </div>
-      </section>
+        <div class="cvg-stage relative mx-auto aspect-square w-full max-w-[34rem]"><div id="globe" class="cvg" aria-hidden="true"></div></div>
+      </div>
+      <ul class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-7 gap-y-5 lg:justify-between border-t border-line px-4 py-7 sm:px-6 lg:px-8" aria-label="Companies and products">
+        {[...jobs, ...products].map((j) => (
+          <li class="flex items-center gap-2.5">
+            <img src={j.logo.src} width={j.logo.width} height={j.logo.height} alt={'company' in j ? j.company : j.name} class:list={['w-auto object-contain', j.logo === fuel ? 'h-4' : j.logo === lumenalta ? 'h-5' : 'h-8', j.logo === salesai && 'rounded-md']} />
+          </li>
+        ))}
+      </ul>
+    </section>
 
-      <section class="wrap sect">
-        <h2>How it works</h2>
-        <ol class="steps">
-          <li><span class="n">1</span><h3>Tell me what you need</h3><p>One email or WhatsApp. What you do, and what the site should do for you.</p></li>
-          <li><span class="n">2</span><h3>See the real thing</h3><p>In about a week you get a link to the working site, on your own phone.</p></li>
-          <li><span class="n">3</span><h3>Pay when you’re happy</h3><p>Tell me what to change. Nothing goes live until you say yes. No deposit.</p></li>
-        </ol>
-      </section>
+    <section class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
+      <h2 class="h2">Where I’ve worked</h2>
+      <ol class="cvt mt-12">
+        {periods.map((p) => (
+          <li class="grid gap-x-12 gap-y-3 pb-6 md:grid-cols-[8rem_1fr]">
+            <p class="font-display text-lg font-bold text-accent-ink md:pt-6">{p.when}</p>
+            <div class:list={['grid gap-4', p.jobs.length > 1 && 'lg:grid-cols-2']}>
+              {p.jobs.map((j) => (
+                <article class="card p-5 sm:p-6">
+                  <div class="flex items-center gap-4">
+                    <div class="grid size-14 shrink-0 place-items-center overflow-hidden rounded-2xl bg-night p-2.5">
+                      {[j.logo === mediamoob ? mediamoobMark : j.logo === lumenalta ? lumenaltaMark : j.logo === flydevs ? flydevsMark : j.logo].map((l) => <img src={l.src} width={l.width} height={l.height} alt="" class:list={['max-h-full max-w-full object-contain', j.logo === salesai && 'rounded-lg']} loading="lazy" />)}
+                    </div>
+                    <div><h3 class="display text-xl sm:text-2xl">{j.company}</h3><p class="text-muted">{j.role}, {j.place}</p></div>
+                  </div>
+                  <p class="mt-4 max-w-2xl text-pretty">{j.text}</p>
+                </article>
+              ))}
+            </div>
+          </li>
+        ))}
+        <li class="grid gap-x-12 gap-y-3 md:grid-cols-[8rem_1fr]">
+          <p class="font-display text-lg font-bold text-accent-ink md:pt-6">Before that</p>
+          <p class="max-w-2xl text-pretty text-muted md:pt-6">Citibank, Banco de Servicios Financieros (Carrefour's bank) and Hoopla!</p>
+        </li>
+      </ol>
+    </section>
 
-      <section id="faq" class="wrap sect">
-        <h2>Questions</h2>
-        <div class="faq">
-          {
-            faqs.map(([q, a]) => (
-              <details>
-                <summary>{q}</summary>
-                <p>{a}</p>
-              </details>
-            ))
-          }
+    <section class="mx-auto max-w-6xl px-4 pb-20 sm:px-6 lg:px-8">
+      <h2 class="h2">What I built for myself</h2>
+      <p class="mt-4 max-w-2xl text-lg text-muted">Two products running in Argentina, with real customers. I design them, build them and keep them up.</p>
+      <ul class="mt-12 grid gap-6 md:grid-cols-2">
+        {products.map((p) => (
+          <li class="card flex flex-col overflow-hidden">
+            <a href={p.href} target="_blank" rel="noopener" class="block aspect-[4/3] overflow-hidden" aria-label={`${p.name}, open the site`}><Vid src={p.src} poster={`${p.src}.jpg`} class="size-full" /></a>
+            <div class="flex-1 p-6 sm:p-8">
+              <div class="flex items-center gap-4">
+                <div class="grid size-14 shrink-0 place-items-center rounded-2xl bg-night p-2.5"><img src={p.logo.src} width={p.logo.width} height={p.logo.height} alt="" class="max-h-full max-w-full object-contain" loading="lazy" /></div>
+                <div><h3 class="display text-2xl">{p.name}</h3><p class="text-muted">{p.role}</p></div>
+              </div>
+              <p class="mt-5 text-pretty">{p.text}</p>
+              {p.press.length > 0 && (
+                <p class="mt-5 border-t border-line pt-4 text-muted">In the press: {p.press.map(([n, h], i) => (<>{i > 0 && ', '}<a href={h} target="_blank" rel="noopener" class="font-semibold text-fg underline decoration-fg/25 underline-offset-4 hover:decoration-accent">{n}</a></>))}.</p>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="mx-auto max-w-6xl px-4 pb-20 sm:px-6 lg:px-8">
+      <h2 class="h2">What I work with</h2>
+      <ul class="mt-10 grid grid-cols-4 gap-2 sm:gap-3 lg:grid-cols-8">
+        {stack.map(([n, i]) => (
+          <li class="flex flex-col items-center gap-3 rounded-2xl bg-night px-1 py-4 text-center text-xs font-medium sm:py-5 sm:text-sm text-white/85">
+            <img src={icon(i)} width="36" height="36" alt="" class="size-9 object-contain" loading="lazy" />{n}
+          </li>
+        ))}
+      </ul>
+      <p class="mt-5 max-w-2xl text-muted">Plus PostgreSQL and Prisma, React Native with Expo, Stripe and Mercado Pago, Payload and Contentstack, and Claude Code agents for the day-to-day building.</p>
+      <dl class="mt-14 grid gap-x-8 gap-y-6 border-t border-line pt-8 sm:grid-cols-2 lg:grid-cols-4">
+        {facts.map(([k, v]) => (<div><dt class="font-display font-bold text-accent-ink">{k}</dt><dd class="mt-1 text-pretty">{v}</dd></div>))}
+      </dl>
+    </section>
+
+    <section class="night-band">
+      <div class="mx-auto flex max-w-6xl flex-col items-start gap-8 px-4 py-16 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+        <div><h2 class="h2">Hiring? Write to me.</h2><p class="mt-3 text-lg text-muted">Senior full-stack roles, in London or remote.</p><p class="mt-2 text-muted">Need a website or an app for your business? <a href="/websites" class="font-semibold text-fg underline decoration-fg/25 underline-offset-4 hover:decoration-accent">See what I build for clients</a>.</p></div>
+        <div class="flex flex-wrap gap-3">
+          <a href={mailto} class="btn-primary">Email me</a>
+          <a href={site.linkedin} target="_blank" rel="noopener" class="btn-ghost">LinkedIn</a>
+          <a href={site.github} target="_blank" rel="noopener" class="btn-ghost">GitHub</a>
         </div>
-      </section>
-
-      <section id="contact" class="wrap contact">
-        <h2>Got a project? <span class="m">Tell me about it.</span></h2>
-        <a href={mailto} class="mail">{site.email}</a>
-        <div class="ctas">
-          <a href={mailto} class="pbtn">Start a project</a>
-          <a href={wa} target="_blank" rel="noopener" class="pbtn pbtn-ghost">WhatsApp me</a>
-        </div>
-      </section>
-    </main>
-
-    <footer class="wrap foot">
-      <span>© Thomas Beckford</span>
-      <span><a href="/work">All work</a> · <a href="/cv">CV</a> · <a href="/privacy">Privacy</a> · <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a> · <a href={site.github} target="_blank" rel="noopener">GitHub</a></span>
-    </footer>
-  </div>
+      </div>
+    </section>
+  </main>
 </BaseLayout>
 
-<script>
-  const video = document.querySelector<HTMLVideoElement>('[data-video]')!
-  const url = document.querySelector<HTMLElement>('[data-url]')!
-  const open = document.querySelector<HTMLAnchorElement>('[data-open]')!
-  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-tab]')]
-  const pause = document.querySelector<HTMLButtonElement>('[data-pause]')!
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-  let cur = 0
-  let userPaused = still
-  const label = () => { pause.textContent = video.paused ? 'Play' : 'Pause'; pause.setAttribute('aria-label', video.paused ? 'Play the video' : 'Pause the video') }
-
-  function show(i: number) {
-    cur = i
-    const t = tabs[i]
-    tabs.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)))
-    url.textContent = t.dataset.host!
-    open.href = t.dataset.href!
-    video.poster = `${t.dataset.src}.jpg`
-    video.innerHTML = `<source src="${t.dataset.src}.webm" type="video/webm"><source src="${t.dataset.src}.mp4" type="video/mp4">`
-    video.load()
-    if (!userPaused) video.play().catch(() => {})
+<style is:global>
+  /* Timeline spine: one line down the gap between years and cards, a dot per period, the current one filled */
+  @media (min-width: 48rem) {
+    .cvt > li { position: relative; }
+    .cvt > li::before { content: ''; position: absolute; left: calc(9.5rem - 1px); top: 0; bottom: 0; width: 2px; background: rgb(31 39 55 / 0.14); }
+    .cvt > li:first-child::before { top: 2.375rem; }
+    .cvt > li:last-child::before { bottom: auto; height: 2.375rem; }
+    .cvt > li::after { content: ''; position: absolute; left: calc(9.5rem - 6px); top: calc(2.375rem - 6px); width: 12px; height: 12px; border-radius: 50%; background: var(--color-paper); border: 2px solid var(--color-accent-ink); }
+    .cvt > li:first-child::after { background: var(--color-accent-ink); }
   }
-  // Progress under the active tab follows the video, so the switch to the next site never surprises.
-  video.addEventListener('timeupdate', () => {
-    const bar = tabs[cur].querySelector<HTMLElement>('.tab-bar span')!
-    bar.style.transform = `scaleX(${video.duration ? video.currentTime / video.duration : 0})`
-  })
-  video.addEventListener('ended', () => show((cur + 1) % tabs.length))
-  video.addEventListener('play', label)
-  video.addEventListener('pause', label)
-  pause.addEventListener('click', () => {
-    userPaused = !video.paused
-    if (video.paused) { userPaused = false; video.play().catch(() => {}) } else video.pause()
-  })
-  tabs.forEach((b, i) => b.addEventListener('click', () => show(i)))
-  label()
-  if (!still) video.play().catch(() => {})
-</script>
-
-<style>
-  .p {
-    --ink: #121317;
-    --muted: #5b5f69;
-    --line: rgb(18 19 23 / 0.1);
-    --accent: #c2603c;
-    --accent-ink: #a14a2a;
-    background: #fff;
-    color: var(--ink);
-    font-family: 'Geist Variable', system-ui, sans-serif;
-  }
-  .wrap { width: min(72rem, 100% - 2.5rem); margin-inline: auto; }
-  h1, h2, .name, .mail { font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif; letter-spacing: -0.03em; }
-
-  .nav { position: sticky; top: 0; z-index: 10; background: rgb(255 255 255 / 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-  .nav-in { display: flex; align-items: center; justify-content: space-between; height: 4.25rem; }
-  .name { font-size: 1.3rem; font-weight: 700; }
-  .dot { color: var(--accent); }
-  .nav nav { display: flex; align-items: center; gap: 1.75rem; font-size: 0.95rem; font-weight: 500; }
-  .nav nav a:not(.pbtn):hover { color: var(--accent-ink); }
-
-  .pbtn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0 1.5rem; border-radius: 0.75rem; background: var(--ink); color: #fff; font-weight: 600; transition: background 0.15s; }
-  .pbtn:hover { background: #33353d; }
-  .pbtn-sm { min-height: 2.75rem; padding: 0 1.1rem; }
-  .pbtn-ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
-  .pbtn-ghost:hover { background: var(--ink); color: #fff; }
-
-  .hero { display: grid; gap: 3rem; align-items: center; padding-block: 4.5rem 2.5rem; grid-template-columns: 1fr; }
-  .kicker { color: var(--muted); font-size: 0.95rem; font-weight: 500; }
-  h1 { margin-top: 1rem; font-size: clamp(2.6rem, 5.2vw, 4.4rem); line-height: 0.98; font-weight: 750; text-wrap: balance; }
-  .lede { margin-top: 1.5rem; max-width: 34rem; font-size: 1.2rem; line-height: 1.55; color: var(--muted); text-wrap: pretty; }
-  .ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
-
-  .browser { border-radius: 0.9rem; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 30px 60px -30px rgb(18 19 23 / 0.35); overflow: hidden; }
-  .bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; height: 2.75rem; padding-inline: 1rem; background: #f6f6f7; border-bottom: 1px solid var(--line); }
-  .lights { display: flex; gap: 0.45rem; }
-  .lights i { width: 0.75rem; height: 0.75rem; border-radius: 50%; background: #ff5f57; }
-  .lights i:nth-child(2) { background: #febc2e; }
-  .lights i:nth-child(3) { background: #28c840; }
-  .url { min-width: 14rem; padding: 0.3rem 1rem; border-radius: 0.5rem; background: #ebebed; font-size: 0.85rem; color: var(--muted); text-align: center; }
-  .ctrls { justify-self: end; display: flex; align-items: center; gap: 1rem; }
-  .pause { font-size: 0.85rem; font-weight: 600; color: var(--ink); }
-  .pause:hover { text-decoration: underline; }
-  .open {  font-size: 0.85rem; font-weight: 600; color: var(--accent-ink); }
-  .open:hover { text-decoration: underline; }
-  .screen { aspect-ratio: 4 / 3; background: #f6f6f7; }
-  .screen { overflow: hidden; }
-  /* The recordings carry a few pixels of dark frame at the edges: scale it out of view. */
-  .screen video { width: 100%; height: 100%; object-fit: cover; display: block; scale: 1.035; }
-  .stage { position: relative; padding-bottom: 2.5rem; }
-  .phone { position: absolute; right: 0.5rem; bottom: 0; width: 9rem; padding: 0.45rem; border-radius: 2.1rem; background: #0b0b0c; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08) inset, 0 30px 50px -20px rgb(18 19 23 / 0.5); }
-  .phone img { display: block; width: 100%; height: auto; border-radius: 1.7rem; }
-
-  .tabs { display: grid; gap: 0; border-top: 1px solid var(--line); }
-  .tabs button { position: relative; display: grid; gap: 0.35rem; padding: 1.25rem 0 1.5rem; text-align: left; border-bottom: 1px solid var(--line); cursor: pointer; color: var(--muted); }
-  .tabs button[aria-pressed='true'] { color: var(--ink); }
-  .tab-name { font-weight: 650; font-size: 1.05rem; }
-  .tabs button[aria-pressed='true'] .tab-name::before { content: ''; display: inline-block; width: 0.5rem; height: 0.5rem; margin-right: 0.5rem; border-radius: 50%; background: var(--accent); vertical-align: 0.15em; }
-  .tab-text { font-size: 0.95rem; line-height: 1.45; color: var(--muted); }
-  .tab-bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; }
-  .tab-bar span { display: block; height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: left; }
-  .tabs button[aria-pressed='false'] .tab-bar span { transform: scaleX(0) !important; }
-
-  .sect { padding-block: 6rem 0; }
-  h2 { font-size: clamp(2rem, 3.6vw, 3rem); font-weight: 700; line-height: 1; }
-  .rows { margin-top: 2.5rem; border-top: 1px solid var(--ink); }
-  .rows li { display: grid; gap: 0.5rem 2rem; padding-block: 1.75rem; border-bottom: 1px solid var(--line); }
-  .n { font-family: 'JetBrains Mono Variable', monospace; font-size: 0.85rem; color: var(--accent-ink); }
-  h3 { font-size: 1.35rem; font-weight: 650; letter-spacing: -0.01em; }
-  .rows p, .steps p, .about p { color: var(--muted); line-height: 1.6; max-width: 38rem; text-wrap: pretty; }
-  .rows small { display: block; margin-top: 0.6rem; font-size: 0.85rem; color: var(--muted); }
-
-  .about { display: grid; gap: 2.5rem; }
-  .me { width: 16rem; height: auto; border-radius: 1rem; background: #f1efec; }
-  .about h2 { margin-bottom: 1.5rem; }
-  .about .big { font-size: 1.45rem; line-height: 1.4; color: var(--ink); margin-bottom: 1rem; }
-  .facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 2.5rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
-  .facts dt { font-size: 0.85rem; color: var(--muted); }
-  .facts dd { font-family: 'Bricolage Grotesque Variable', sans-serif; font-size: 2.2rem; font-weight: 700; letter-spacing: -0.03em; }
-
-  .faq { margin-top: 2.5rem; border-top: 1px solid var(--ink); }
-  .faq details { border-bottom: 1px solid var(--line); }
-  .faq summary { display: flex; justify-content: space-between; gap: 1.5rem; padding-block: 1.4rem; cursor: pointer; list-style: none; font-size: 1.1rem; font-weight: 600; }
-  .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { content: '+' / ''; color: var(--muted); font-weight: 400; transition: transform 0.2s; }
-  .faq details[open] summary::after { transform: rotate(45deg); }
-  .faq p { padding-bottom: 1.5rem; max-width: 40rem; color: var(--muted); line-height: 1.6; text-wrap: pretty; }
-  .steps { display: grid; gap: 2rem; margin-top: 2.5rem; }
-  .steps li { padding-top: 1.25rem; border-top: 1px solid var(--ink); }
-  .steps h3 { margin-block: 0.5rem 0.4rem; }
-
-  .contact { margin-top: 7rem; padding-block: 4.5rem; border-top: 1px solid var(--ink); }
-  .contact h2 { font-size: clamp(2.4rem, 5vw, 4rem); }
-  .contact .m { color: var(--muted); }
-  .mail { display: inline-block; margin-top: 1.5rem; font-size: clamp(1.4rem, 3vw, 2.2rem); font-weight: 650; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
-  .mail:hover { color: var(--accent-ink); }
-
-  .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-block: 2rem 3rem; border-top: 1px solid var(--line); font-size: 0.9rem; color: var(--muted); }
-  .foot a:hover { color: var(--ink); }
-
-  @media (max-width: 640px) {
-    .phone { width: 7.5rem; border-radius: 1.5rem; padding: 0.3rem; }
-    .phone img { border-radius: 1.25rem; }
-    .stage { padding-bottom: 3.5rem; }
-    .nav nav a:not(.pbtn) { display: none; }
-    .bar { grid-template-columns: auto 1fr; }
-    .open { display: none; }
-    .url { min-width: 0; }
-    .facts { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-  }
-  @media (min-width: 720px) {
-    .tabs { grid-template-columns: repeat(3, 1fr); column-gap: 2rem; }
-    .rows li { grid-template-columns: 20rem 1fr; }
-    .steps { grid-template-columns: repeat(3, 1fr); }
-  }
-  @media (min-width: 960px) {
-    .hero { grid-template-columns: 0.85fr 1.15fr; padding-top: 6rem; }
-    .phone { right: auto; left: -3rem; width: 11rem; }
-    .about { grid-template-columns: 16rem 1fr; gap: 4rem; }
-  }
+  /* Manrope on this page only; site chrome keeps Bricolage + Geist */
+  .cv-font { --font-display: 'Manrope Variable', system-ui, sans-serif; --font-sans: 'Manrope Variable', system-ui, sans-serif; font-family: var(--font-sans); }
+  .cvg { position: absolute; inset: 0; top: 50%; height: 100%; transform: translateY(-50%); }
+  .cvg::before { content: ''; position: absolute; inset: -30%; background: radial-gradient(circle closest-side at 68% 32%, rgb(150 185 255 / 0.16), rgb(90 120 220 / 0.07) 50%, transparent); pointer-events: none; }
+  .cvg canvas { position: relative; display: block; width: 100% !important; height: 100% !important; mask-image: radial-gradient(closest-side, #000 82%, transparent); }
+  .glab { position: absolute; left: 0; top: 0; font: 600 12px/1 var(--font-display); letter-spacing: 0.04em; white-space: nowrap; color: rgb(255 255 255 / 0.9); transform: translate(12px, -50%); transition: opacity 0.4s; text-shadow: 0 1px 8px rgb(0 0 0 / 0.8); }
+  .glab span { font-weight: 400; opacity: 0.7; margin-left: 4px; }
+  .glab.hot { color: #ffb37f; }
 </style>
+
+<script>
+  // The globe only draws while the hero is on screen; three.js loads after first paint.
+  const wrap = document.getElementById('globe')!
+  import('@/scripts/cv/globe').then(({ makeGlobe }) => {
+    const g = makeGlobe(wrap)
+    if (!g) return void (wrap.parentElement!.hidden = true)
+    new IntersectionObserver(([e]) => g.setT(e.isIntersecting ? 0 : 2, 9)).observe(wrap.parentElement!)
+  })
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const io = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target as HTMLVideoElement; e.isIntersecting && !still ? v.play().catch(() => {}) : v.pause() }), { threshold: 0.25 })
+  document.querySelectorAll('video[data-auto]').forEach((v) => io.observe(v))
+</script>

@@ -4,10 +4,12 @@
   "redirects": [
     { "source": "/(.*)", "has": [{ "type": "host", "value": "www.tebeck.dev" }], "destination": "https://tebeck.dev/$1", "permanent": true },
     { "source": "/(.*)", "has": [{ "type": "host", "value": "tebeck.vercel.app" }], "destination": "https://tebeck.dev/$1", "permanent": true },
-    { "source": "/websites-for-(.*)", "destination": "/", "permanent": true },
-    { "source": "/website-redesign", "destination": "/", "permanent": true },
-    { "source": "/templates", "destination": "/#work", "permanent": true },
-    { "source": "/lab/propuesta", "destination": "/", "permanent": true }
+    { "source": "/websites-for-(.*)", "destination": "/websites", "permanent": true },
+    { "source": "/website-redesign", "destination": "/websites", "permanent": true },
+    { "source": "/templates", "destination": "/websites#work", "permanent": true },
+    { "source": "/lab/propuesta", "destination": "/websites", "permanent": true },
+    { "source": "/cv", "destination": "/", "permanent": true },
+    { "source": "/lab/cv", "destination": "/", "permanent": true }
   ],
   "headers": [
     {
