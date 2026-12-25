@@ -22,6 +22,7 @@ import lumenaltaMark from '@/assets/lumenalta-mark.svg'
 import '@fontsource-variable/manrope'
 import arqueros from '@/assets/arquerosya.png'
 import josefina from '@/assets/josefina-mark.png'
+import itebeck from '@/assets/itebeck-mark.svg'
 
 const icons = import.meta.glob<{ default: ImageMetadata }>('@/assets/icons/*.svg', { eager: true })
 const icon = (n: string) => Object.entries(icons).find(([p]) => p.endsWith(`/${n}.svg`))![1].default.src
@@ -60,6 +61,8 @@ const products = [
     text: 'QR menus and online ordering for restaurants in Argentina. My own business, with 40+ paying restaurants.', press: [] },
   { name: 'Estancia La Josefina', logo: josefina, href: 'https://www.estancialajosefina.com/en', src: '/work/josefina-scroll', role: 'Freelance, client site',
     text: 'Bilingual site for a conservation lodge in Patagonia. Built on Payload CMS, so the owners update it themselves.', press: [] },
+  { name: 'itebeck', logo: itebeck, href: '', src: '', role: 'Software for Mac, my own tool',
+    text: 'My fork of the iTerm2 terminal for macOS. Swift and Objective-C changes that add a sidebar and per-pane status, so I can run several AI coding agents side by side and see which one needs me.', press: [] },
 ]
 
 const stack = [
@@ -104,7 +107,7 @@ const mailto = `mailto:${site.email}?subject=${encodeURIComponent('Role')}`
         </div>
       </div>
       <ul class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-7 gap-y-5 lg:justify-between border-t border-line px-4 py-7 sm:px-6 lg:px-8" aria-label="Companies and products">
-        {[...jobs, ...products].flatMap((j) => ('also' in j && j.also ? [{ ...j, company: 'Kubikware' }, { ...j, ...j.also, company: j.also.name }] : [j])).map((j) => (
+        {[...jobs, ...products.filter((p) => p.href)].flatMap((j) => ('also' in j && j.also ? [{ ...j, company: 'Kubikware' }, { ...j, ...j.also, company: j.also.name }] : [j])).map((j) => (
           <li class="flex items-center gap-2.5">
             <img src={j.logo.src} width={j.logo.width} height={j.logo.height} alt={'company' in j ? j.company : j.name} class:list={['w-auto object-contain', j.logo === fuel ? 'h-4' : j.logo === lumenalta ? 'h-5' : 'h-8', j.logo === salesai && 'rounded-md']} />
           </li>
@@ -144,11 +147,33 @@ const mailto = `mailto:${site.email}?subject=${encodeURIComponent('Role')}`
 
     <section class="mx-auto max-w-6xl px-4 pb-20 sm:px-6 lg:px-8">
       <h2 class="h2">What I built on my own</h2>
-      <p class="mt-4 max-w-2xl text-lg text-muted">Two products of my own running in Argentina, with real customers, and sites for direct clients. I design them, build them and keep them up.</p>
-      <ul class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <p class="mt-4 max-w-2xl text-lg text-muted">Two products of my own running in Argentina, with real customers, sites for direct clients and a Mac app I use every day. I design them, build them and keep them up.</p>
+      <ul class="mt-12 grid gap-6 md:grid-cols-2">
         {products.map((p) => (
           <li class="card flex flex-col overflow-hidden">
-            <a href={p.href} target="_blank" rel="noopener" class="block aspect-[4/3] overflow-hidden" aria-label={`${p.name}, open the site`}><Vid src={p.src} poster={`${p.src}.jpg`} class="size-full" /></a>
+            {p.src ? (
+              <a href={p.href} target="_blank" rel="noopener" class="block aspect-[4/3] overflow-hidden" aria-label={`${p.name}, open the site`}><Vid src={p.src} poster={`${p.src}.jpg`} class="size-full" /></a>
+            ) : (
+              // ponytail: illustration drawn in HTML, not a screenshot (the repo is private).
+              <div class="grid aspect-[4/3] place-items-center bg-paper p-5 sm:p-8" aria-hidden="true">
+                <div class="flex size-full flex-col overflow-hidden rounded-xl border border-line bg-white shadow-[0_12px_40px_-12px_rgb(28_35_52/0.25)]">
+                  <div class="relative flex items-center gap-1.5 border-b border-line px-3 py-2.5"><i class="size-2.5 rounded-full bg-[#ff5f57]"></i><i class="size-2.5 rounded-full bg-[#febc2e]"></i><i class="size-2.5 rounded-full bg-[#28c840]"></i><span class="absolute inset-x-0 text-center text-[11px] text-muted">itebeck</span></div>
+                  <div class="grid flex-1 grid-cols-[44%_1fr] xl:grid-cols-[34%_1fr] font-mono text-[10px] leading-relaxed lg:text-[11px] xl:text-[13px]">
+                    <ul class="space-y-1 border-r border-line bg-paper/60 p-2.5">
+                      <li class="flex items-center gap-1.5 rounded-md bg-white px-2 py-1 font-semibold"><i class="size-1.5 shrink-0 rounded-full bg-accent"></i>api<span class="ml-auto whitespace-nowrap text-accent-ink">needs you</span></li>
+                      <li class="flex items-center gap-1.5 px-2 py-1"><i class="size-1.5 shrink-0 rounded-full bg-[#28c840]"></i>web<span class="ml-auto whitespace-nowrap text-muted">working</span></li>
+                      <li class="flex items-center gap-1.5 px-2 py-1"><i class="size-1.5 shrink-0 rounded-full bg-[#28c840]"></i>mobile<span class="ml-auto whitespace-nowrap text-muted">working</span></li>
+                      <li class="flex items-center gap-1.5 px-2 py-1"><i class="size-1.5 shrink-0 rounded-full bg-fg/25"></i>docs<span class="ml-auto whitespace-nowrap text-muted">done</span></li>
+                      <li class="flex items-center gap-1.5 px-2 py-1"><i class="size-1.5 shrink-0 rounded-full bg-fg/25"></i>infra<span class="ml-auto whitespace-nowrap text-muted">idle</span></li>
+                    </ul>
+                    <div class="grid grid-rows-2">
+                      <div class="border-b border-line p-2.5"><p class="text-muted">~/api</p><p class="text-muted">Added the orders table</p><p class="text-muted">Wrote 3 tests, all passing</p><p class="mt-1">Run the migration on local?</p><p class="mt-1"><span class="rounded bg-accent px-1 text-on-accent">1 Yes</span> <span class="text-muted">2 No</span></p></div>
+                      <div class="p-2.5"><p class="text-muted">~/web</p><p class="text-muted">Read checkout.tsx</p><p>Editing the address field</p><p class="text-muted">Running typecheck_</p></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
             <div class="flex-1 p-6 sm:p-8">
               <div class="flex items-center gap-4">
                 <div class="grid size-14 shrink-0 place-items-center rounded-2xl bg-night p-2.5"><img src={p.logo.src} width={p.logo.width} height={p.logo.height} alt="" class="max-h-full max-w-full object-contain" loading="lazy" /></div>
@@ -162,7 +187,6 @@ const mailto = `mailto:${site.email}?subject=${encodeURIComponent('Role')}`
           </li>
         ))}
       </ul>
-      <p class="mt-8 max-w-3xl text-pretty text-muted"><span class="font-semibold text-fg">Also itebeck,</span> my own fork of the iTerm2 terminal for macOS. Swift and Objective-C changes that add a sidebar and per-pane status, so I can run several AI coding agents side by side and see which one needs me.</p>
     </section>
 
     <section class="mx-auto max-w-6xl px-4 pb-20 sm:px-6 lg:px-8">
