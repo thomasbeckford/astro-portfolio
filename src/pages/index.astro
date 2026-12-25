@@ -21,6 +21,7 @@ import lumenalta from '@/assets/lumenalta.svg'
 import lumenaltaMark from '@/assets/lumenalta-mark.svg'
 import '@fontsource-variable/manrope'
 import arqueros from '@/assets/arquerosya.png'
+import josefina from '@/assets/josefina-mark.png'
 
 const icons = import.meta.glob<{ default: ImageMetadata }>('@/assets/icons/*.svg', { eager: true })
 const icon = (n: string) => Object.entries(icons).find(([p]) => p.endsWith(`/${n}.svg`))![1].default.src
@@ -54,9 +55,11 @@ const press = [
 
 const products = [
   { name: 'ArquerosYa', logo: arqueros, href: 'https://arquerosya.com.ar/', src: '/work/arquerosya-scroll', role: 'Co-founder, product and technology',
-    text: 'Amateur football teams book a goalkeeper for tonight’s match. Launched in February 2026 with web, iOS and Android apps, in Buenos Aires, La Plata, Rosario and Córdoba.', press },
+    text: 'Amateur football teams book a goalkeeper for tonight’s match. Launched in February 2026 with a web app and iOS and Android apps built with Expo, in Buenos Aires, La Plata, Rosario and Córdoba.', press },
   { name: 'SoyMenu', logo: soymenu, href: 'https://soymenu.com.ar/', src: '/work/soymenu-scroll', role: 'Founder, since 2019',
     text: 'QR menus and online ordering for restaurants in Argentina. My own business, with 40+ paying restaurants.', press: [] },
+  { name: 'Estancia La Josefina', logo: josefina, href: 'https://www.estancialajosefina.com/en', src: '/work/josefina-scroll', role: 'Freelance, client site',
+    text: 'Bilingual site for a conservation lodge in Patagonia. Built on Payload CMS, so the owners update it themselves.', press: [] },
 ]
 
 const stack = [
@@ -67,9 +70,10 @@ const stack = [
 
 const more = [
   ['AI', ['Claude', 'OpenAI', 'Gemini', 'ElevenLabs', 'Whisper', 'Ollama', 'pgvector', 'Claude Code agents']],
+  ['Mobile', ['React Native', 'Expo', 'Expo Router', 'Reanimated', 'EAS Build', 'EAS Update', 'App Store and Google Play releases']],
   ['AWS', ['S3', 'CloudFront', 'ECS', 'Fargate', 'ECR', 'Lambda', 'API Gateway', 'EventBridge', 'SES', 'SNS', 'RDS', 'DynamoDB', 'ElastiCache', 'EC2', 'Route 53', 'WAF', 'CloudWatch', 'Secrets Manager', 'Amplify']],
   ['Integrations', ['Stripe', 'Mercado Pago', 'Chatwoot', 'WhatsApp Cloud API', 'Twilio', 'Brevo', 'Braze', 'Resend', 'PostHog', 'Microsoft Clarity', 'Grafana', 'Sentry', 'Google Maps and Places', 'Clerk', 'Ably', 'Upstash', 'Contentstack', 'Payload', 'Sanity']],
-  ['Also', ['PostgreSQL', 'Prisma', 'Redis', 'React Native', 'Expo', 'Vercel', 'Cloudflare', 'Railway']],
+  ['Also', ['PostgreSQL', 'Prisma', 'Redis', 'Vercel', 'Cloudflare', 'Railway']],
 ] as const
 
 const facts = [
@@ -139,9 +143,9 @@ const mailto = `mailto:${site.email}?subject=${encodeURIComponent('Role')}`
     </section>
 
     <section class="mx-auto max-w-6xl px-4 pb-20 sm:px-6 lg:px-8">
-      <h2 class="h2">What I built for myself</h2>
-      <p class="mt-4 max-w-2xl text-lg text-muted">Two products running in Argentina, with real customers. I design them, build them and keep them up.</p>
-      <ul class="mt-12 grid gap-6 md:grid-cols-2">
+      <h2 class="h2">What I built on my own</h2>
+      <p class="mt-4 max-w-2xl text-lg text-muted">Two products of my own running in Argentina, with real customers, and sites for direct clients. I design them, build them and keep them up.</p>
+      <ul class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {products.map((p) => (
           <li class="card flex flex-col overflow-hidden">
             <a href={p.href} target="_blank" rel="noopener" class="block aspect-[4/3] overflow-hidden" aria-label={`${p.name}, open the site`}><Vid src={p.src} poster={`${p.src}.jpg`} class="size-full" /></a>
@@ -158,6 +162,7 @@ const mailto = `mailto:${site.email}?subject=${encodeURIComponent('Role')}`
           </li>
         ))}
       </ul>
+      <p class="mt-8 max-w-3xl text-pretty text-muted"><span class="font-semibold text-fg">Also itebeck,</span> my own fork of the iTerm2 terminal for macOS. Swift and Objective-C changes that add a sidebar and per-pane status, so I can run several AI coding agents side by side and see which one needs me.</p>
     </section>
 
     <section class="mx-auto max-w-6xl px-4 pb-20 sm:px-6 lg:px-8">
